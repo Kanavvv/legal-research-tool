@@ -1,17 +1,17 @@
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "./motion";
 
-// The doorway's backdrop, drawn in code: three columns of judgment text
-// drift upward, and every so often a line lights up coral and a thread
-// carries it toward the question. Pauses off screen; static with reduced motion.
+// The doorway's backdrop, drawn in code: three crisp columns of judgment text
+// drift upward on deep judicial navy, and every so often a line lights up soft
+// sapphire/emerald and sends a citation thread toward the question.
 
-const LIME = [255, 107, 91];
+const ACCENT = [147, 197, 253];
 
 function makeRows(seed) {
   let s = seed;
   const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
   return Array.from({ length: 60 }, (_, i) => ({
-    w: i % 9 === 8 ? 0 : 0.35 + rnd() * 0.6, // a blank line now and then (paragraph break)
+    w: i % 9 === 8 ? 0 : 0.35 + rnd() * 0.6,
     lit: 0,
   }));
 }
@@ -38,7 +38,7 @@ export default function DoorScene({ className = "" }) {
 
     function layout() {
       const narrow = w < 760;
-      const left = narrow ? w * 0.06 : w * 0.46;
+      const left = narrow ? w * 0.06 : w * 0.48;
       const right = w - (narrow ? w * 0.06 : w * 0.05);
       const gap = Math.max(14, (right - left) * 0.05);
       const colW = (right - left - gap * 2) / 3;
@@ -53,9 +53,8 @@ export default function DoorScene({ className = "" }) {
 
       cols.forEach((c, ci) => {
         const x0 = L.left + ci * (L.colW + L.gap);
-        // the page itself
-        ctx.fillStyle = "rgba(244, 237, 224, 0.025)";
-        ctx.strokeStyle = "rgba(244, 237, 224, 0.07)";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.09)";
         ctx.beginPath();
         ctx.roundRect(x0, -20, L.colW, h + 40, 14);
         ctx.fill(); ctx.stroke();
@@ -72,8 +71,8 @@ export default function DoorScene({ className = "" }) {
           const bw = (L.colW - 36) * row.w;
           const a = row.lit;
           ctx.fillStyle = a > 0
-            ? `rgba(${LIME[0]}, ${LIME[1]}, ${LIME[2]}, ${0.18 + a * 0.7})`
-            : "rgba(244, 237, 224, 0.12)";
+            ? `rgba(${ACCENT[0]}, ${ACCENT[1]}, ${ACCENT[2]}, ${0.22 + a * 0.72})`
+            : "rgba(255, 255, 255, 0.14)";
           ctx.beginPath();
           ctx.roundRect(x0 + 18, y, bw, 4, 2);
           ctx.fill();
@@ -81,7 +80,6 @@ export default function DoorScene({ className = "" }) {
         });
       });
 
-      // light a fresh line every so often and send a thread toward the question
       if (!reduced && t > nextLight) {
         nextLight = t + 1300 + Math.random() * 900;
         const c = cols[Math.floor(Math.random() * 3)];
@@ -95,13 +93,13 @@ export default function DoorScene({ className = "" }) {
         th.life -= dt / 2600;
         if (th.life <= 0) { threads.splice(i, 1); continue; }
         const sx = th.row.x, sy = th.row.y + 2;
-        const grow = Math.min(1, (1 - th.life) * 3.2); // draws out over the first ~0.8 s
+        const grow = Math.min(1, (1 - th.life) * 3.2);
         const ex = sx + (L.target.x - sx) * grow, ey = sy + (L.target.y - sy) * grow;
         const g = ctx.createLinearGradient(sx, sy, ex, ey);
-        g.addColorStop(0, `rgba(${LIME.join(",")}, ${0.55 * th.life})`);
-        g.addColorStop(1, `rgba(${LIME.join(",")}, 0)`);
+        g.addColorStop(0, `rgba(${ACCENT.join(",")}, ${0.65 * th.life})`);
+        g.addColorStop(1, `rgba(${ACCENT.join(",")}, 0)`);
         ctx.strokeStyle = g;
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.moveTo(sx, sy);
         ctx.bezierCurveTo(sx - 80 * grow, sy, ex + 60 * grow, ey, ex, ey);
@@ -118,7 +116,6 @@ export default function DoorScene({ className = "" }) {
 
     size();
     if (reduced) {
-      // a still page with a few lines already lit
       cols.forEach((c) => [6, 19, 33].forEach((i) => { if (c.rows[i].w) c.rows[i].lit = 0.8; }));
       draw(0, 0);
     } else {

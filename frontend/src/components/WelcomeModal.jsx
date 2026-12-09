@@ -20,9 +20,18 @@ export default function WelcomeModal() {
     if (user) return;
     if (sessionStorage.getItem(SEEN_KEY)) return;
 
-    setVisible(true);
-    const t = setTimeout(() => setEntering(true), 20);
-    return () => clearTimeout(t);
+    // Wait until the visitor has read their first answer: someone arriving with a
+    // real problem should not meet a sign-in box before any help.
+    let t;
+    const show = () => {
+      if (sessionStorage.getItem(SEEN_KEY)) return;
+      t = setTimeout(() => {
+        setVisible(true);
+        setTimeout(() => setEntering(true), 20);
+      }, 2500);
+    };
+    window.addEventListener("nyaya:answered", show, { once: true });
+    return () => { window.removeEventListener("nyaya:answered", show); clearTimeout(t); };
   }, [loading, user]);
 
   // While open: move focus in, keep Tab inside, close on Escape,

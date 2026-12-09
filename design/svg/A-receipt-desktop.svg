@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1820" viewBox="0 0 1440 1820"><defs></defs><rect x="0" y="0" width="1440" height="1820" rx="0" fill="#F7F6FB" opacity="1"/>
+<rect x="96" y="17" width="34" height="34" rx="10.2" fill="#6D3BF5" opacity="1"/>
+<path d="M113.0 24.083333333333336V43.91666666666667M106.625 44.625h12.75M103.08333333333333 28.333333333333336h19.833333333333336" fill="none" stroke="#FFFFFF" stroke-width="2.8333333333333335" stroke-linecap="round" opacity="1"/>
+<path d="M103.08333333333333 28.333333333333336 99.96666666666667 35.41666666666667a3.2583333333333333 3.2583333333333333 0 0 0 6.233333333333334 0zM122.91666666666667 28.333333333333336 119.8 35.41666666666667a3.2583333333333333 3.2583333333333333 0 0 0 6.233333333333334 0z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.266666666666667" stroke-linecap="round" opacity="0.35"/>
+<circle cx="113.0" cy="24.083333333333336" r="1.8416666666666668" fill="#5EEAD4" opacity="1"/>
+<text x="142" y="41" font-family="Bricolage Grotesque" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="142" dy="0">Nyaya</tspan></text>
+<text x="396" y="40" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="0.82"><tspan x="396" dy="0">Ask</tspan></text>
+<text x="455.8" y="40" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="0.82"><tspan x="455.8" dy="0">IPC → BNS</tspan></text>
+<text x="567.2" y="40" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="0.82"><tspan x="567.2" dy="0">Your rights</tspan></text>
+<text x="695.8000000000001" y="40" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="0.82"><tspan x="695.8000000000001" dy="0">Students</tspan></text>
+<text x="798.6" y="40" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="0.82"><tspan x="798.6" dy="0">All tools</tspan></text>
+<rect x="1134" y="14" width="104" height="40" rx="20" fill="none" stroke="#E4E1EE" stroke-width="1" opacity="1"/>
+<text x="1186" y="39" font-family="Inter" font-size="14" font-weight="600" letter-spacing="0" fill="#140F2B" text-anchor="middle" opacity="1"><tspan x="1186" dy="0">हिन्दी</tspan></text>
+<rect x="1250" y="14" width="94" height="40" rx="20" fill="#140F2B" opacity="1"/>
+<text x="1297" y="39" font-family="Inter" font-size="14" font-weight="700" letter-spacing="0" fill="#FFFFFF" text-anchor="middle" opacity="1"><tspan x="1297" dy="0">Sign in</tspan></text>
+<line x1="96" y1="78" x2="1344" y2="78" stroke="#E4E1EE" stroke-width="1"/>
+<rect x="96" y="150" width="214" height="32" rx="16" fill="#E3FAF6" opacity="1"/>
+<circle cx="114" cy="166" r="5" fill="#0FB5A3" opacity="1"/>
+<text x="128" y="171" font-family="Inter" font-size="12.5" font-weight="600" letter-spacing="0" fill="#0B7F73" text-anchor="start" opacity="1"><tspan x="128" dy="0">Supreme Court · 6 High Courts · Acts</tspan></text>
+<text x="96" y="278" font-family="Bricolage Grotesque" font-size="92" font-weight="800" letter-spacing="-3.5" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="96" dy="0">Ask Indian law.</tspan><tspan x="96" dy="96">Get the</tspan></text>
+<text x="440" y="374" font-family="Instrument Serif" font-size="104" font-weight="400" font-style="italic" letter-spacing="-1" fill="#6D3BF5" text-anchor="start" opacity="1"><tspan x="440" dy="0">receipts.</tspan></text>
+<text x="96" y="438" font-family="Inter" font-size="19" font-weight="400" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="96" dy="0">Plain answers in English, Hindi and six more languages.</tspan><tspan x="96" dy="29">Every line points to the judgment or Act.</tspan></text>
+<rect x="96" y="512" width="600" height="68" rx="34.0" fill="#6D3BF5" opacity="0.12"/>
+<rect x="96" y="506" width="600" height="68" rx="34.0" fill="#FFFFFF" stroke="#6D3BF5" stroke-width="1.5" opacity="1"/>
+<text x="126" y="546.0" font-family="Inter" font-size="17" font-weight="400" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="126" dy="0">Describe what happened, or ask a question…</tspan></text>
+<circle cx="546" cy="540.0" r="20" fill="#EFEAFF" opacity="1"/>
+<path d="M546 531.0v10M539 541.0a7 7 0 0 0 14 0M546 548.0v4" fill="none" stroke="#6D3BF5" stroke-width="2" stroke-linecap="round" opacity="1"/>
+<rect x="578" y="514" width="110" height="52" rx="26.0" fill="#6D3BF5" opacity="1"/>
+<text x="633" y="546.0" font-family="Inter" font-size="16" font-weight="700" letter-spacing="0" fill="#FFFFFF" text-anchor="middle" opacity="1"><tspan x="633" dy="0">Ask  →</tspan></text>
+<text x="100" y="612" font-family="Inter" font-size="15" font-weight="600" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="100" dy="0">Got a notice?</tspan></text>
+<line x1="100" y1="619" x2="202.7" y2="619" stroke="#6D3BF5" stroke-width="1.5"/>
+<text x="236.7" y="612" font-family="Inter" font-size="15" font-weight="600" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="236.7" dy="0">Free lawyer · 15100</tspan></text>
+<line x1="236.7" y1="619" x2="386.79999999999995" y2="619" stroke="#6D3BF5" stroke-width="1.5"/>
+<text x="420.79999999999995" y="612" font-family="Inter" font-size="15" font-weight="600" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="420.79999999999995" dy="0">Ask on WhatsApp</tspan></text>
+<line x1="420.79999999999995" y1="619" x2="539.3" y2="619" stroke="#6D3BF5" stroke-width="1.5"/>
+<text x="96" y="668" font-family="Inter" font-size="13" font-weight="500" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="96" dy="0">Free · No sign-up · Information, not legal advice</tspan></text>
+<rect x="884" y="148" width="470" height="600" rx="6" fill="#6D3BF5" opacity="0.08"/>
+<rect x="874" y="132" width="470" height="600" rx="4" fill="#FFFFFF" stroke="#E4E1EE" stroke-width="1" opacity="1"/>
+<circle cx="883" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="883" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="901" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="901" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="919" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="919" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="937" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="937" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="955" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="955" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="973" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="973" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="991" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="991" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1009" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1009" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1027" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1027" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1045" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1045" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1063" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1063" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1081" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1081" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1099" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1099" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1117" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1117" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1135" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1135" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1153" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1153" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1171" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1171" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1189" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1189" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1207" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1207" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1225" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1225" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1243" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1243" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1261" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1261" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1279" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1279" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1297" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1297" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1315" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1315" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1333" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1333" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1351" cy="132" r="5" fill="#F7F6FB" opacity="1"/>
+<circle cx="1351" cy="732" r="5" fill="#F7F6FB" opacity="1"/>
+<text x="906" y="178" font-family="Inter" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="906" dy="0">EXAMPLE ANSWER</tspan></text>
+<text x="1312" y="178" font-family="Inter" font-size="11.5" font-weight="700" letter-spacing="1" fill="#0FB5A3" text-anchor="end" opacity="1"><tspan x="1312" dy="0">2 sources</tspan></text>
+<line x1="906" y1="194" x2="1312" y2="194" stroke="#E4E1EE" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="906" y="232" font-family="Instrument Serif" font-size="22" font-weight="400" font-style="italic" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="906" dy="0">“Can my landlord throw me out</tspan></text>
+<text x="906" y="260" font-family="Instrument Serif" font-size="22" font-weight="400" font-style="italic" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="906" dy="0">without notice?”</tspan></text>
+<text x="906" y="308" font-family="Inter" font-size="16.5" font-weight="400" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="906" dy="0">No. A landlord cannot put you out by</tspan><tspan x="906" dy="26">force; they must go through the legal</tspan><tspan x="906" dy="26">process.</tspan></text>
+<rect x="976" y="345" width="177.4" height="24" rx="7" fill="#E3FAF6" opacity="1"/>
+<text x="987" y="362" font-family="Inter" font-size="12.5" font-weight="700" letter-spacing="0" fill="#0B7F73" text-anchor="start" opacity="1"><tspan x="987" dy="0">SC · Rame Gowda, 2004</tspan></text>
+<text x="906" y="404" font-family="Inter" font-size="16.5" font-weight="400" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="906" dy="0">For a month-to-month tenancy, 15 days&#x27;</tspan><tspan x="906" dy="26">written notice is the default, unless your</tspan><tspan x="906" dy="26">agreement or state rent law says otherwise.</tspan></text>
+<rect x="906" y="473" width="88.60000000000001" height="24" rx="7" fill="#E3FAF6" opacity="1"/>
+<text x="917" y="490" font-family="Inter" font-size="12.5" font-weight="700" letter-spacing="0" fill="#0B7F73" text-anchor="start" opacity="1"><tspan x="917" dy="0">TPA § 106</tspan></text>
+<line x1="906" y1="524" x2="1312" y2="524" stroke="#E4E1EE" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="906" y="544" width="406" height="84" rx="16" fill="#FFFFFF" stroke="#E4E1EE" stroke-width="1" opacity="1"/>
+<rect x="906" y="544" width="5" height="84" rx="2" fill="#0FB5A3" opacity="1"/>
+<text x="928" y="570" font-family="Inter" font-size="11" font-weight="700" letter-spacing="1" fill="#0FB5A3" text-anchor="start" opacity="1"><tspan x="928" dy="0">SUPREME COURT · BINDING</tspan></text>
+<text x="928" y="594" font-family="Inter" font-size="16" font-weight="700" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="928" dy="0">Rame Gowda v. M. Varadappa Naidu</tspan></text>
+<text x="928" y="614" font-family="Inter" font-size="13" font-weight="400" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="928" dy="0">(2004) 1 SCC 769 · settled possession</tspan></text>
+<rect x="906" y="638" width="406" height="84" rx="16" fill="#FFFFFF" stroke="#E4E1EE" stroke-width="1" opacity="1"/>
+<rect x="906" y="638" width="5" height="84" rx="2" fill="#0FB5A3" opacity="1"/>
+<text x="928" y="664" font-family="Inter" font-size="11" font-weight="700" letter-spacing="1" fill="#0FB5A3" text-anchor="start" opacity="1"><tspan x="928" dy="0">CENTRAL ACT</tspan></text>
+<text x="928" y="688" font-family="Inter" font-size="16" font-weight="700" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="928" dy="0">Transfer of Property Act, 1882 · s. 106</tspan></text>
+<text x="928" y="708" font-family="Inter" font-size="13" font-weight="400" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="928" dy="0">Notice to end a lease</tspan></text>
+<path d="M1164 360 C 1384 360, 1384 586, 1312 586" fill="none" stroke="#0FB5A3" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+<path d="M994 488 C 1414 488, 1414 680, 1312 680" fill="none" stroke="#0FB5A3" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+<rect x="0" y="900" width="1440" height="920" rx="0" fill="#FFFFFF" opacity="1"/>
+<text x="96" y="1010" font-family="Bricolage Grotesque" font-size="54" font-weight="800" letter-spacing="-2" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="96" dy="0">Start from what happened.</tspan></text>
+<text x="1344" y="1006" font-family="Inter" font-size="16" font-weight="400" letter-spacing="0" fill="#5E5A76" text-anchor="end" opacity="1"><tspan x="1344" dy="0">Tap one and we&#x27;ll write the question for you.</tspan></text>
+<line x1="96" y1="1070" x2="1344" y2="1070" stroke="#E4E1EE" stroke-width="1"/>
+<text x="96" y="1132" font-family="Inter" font-size="15" font-weight="700" letter-spacing="1" fill="#0FB5A3" text-anchor="start" opacity="1"><tspan x="96" dy="0">01</tspan></text>
+<text x="186" y="1136" font-family="Bricolage Grotesque" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="186" dy="0">Home &amp; rent</tspan></text>
+<text x="1314" y="1124" font-family="Inter" font-size="22" font-weight="500" letter-spacing="0" fill="#5E5A76" text-anchor="middle" opacity="1"><tspan x="1314" dy="0">→</tspan></text>
+<line x1="96" y1="1162" x2="1344" y2="1162" stroke="#E4E1EE" stroke-width="1"/>
+<text x="96" y="1224" font-family="Inter" font-size="15" font-weight="700" letter-spacing="1" fill="#0FB5A3" text-anchor="start" opacity="1"><tspan x="96" dy="0">02</tspan></text>
+<text x="186" y="1228" font-family="Bricolage Grotesque" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="186" dy="0">Cheque bounced</tspan></text>
+<rect x="96" y="1163" width="1248" height="92" rx="0" fill="#EFEAFF" opacity="1"/>
+<text x="96" y="1224" font-family="Inter" font-size="15" font-weight="700" letter-spacing="1" fill="#6D3BF5" text-anchor="start" opacity="1"><tspan x="96" dy="0">02</tspan></text>
+<text x="186" y="1228" font-family="Bricolage Grotesque" font-size="40" font-weight="800" letter-spacing="-1.2" fill="#6D3BF5" text-anchor="start" opacity="1"><tspan x="186" dy="0">Cheque bounced</tspan></text>
+<text x="566" y="1220" font-family="Instrument Serif" font-size="17" font-weight="400" font-style="italic" letter-spacing="0" fill="#4B22C9" text-anchor="start" opacity="1"><tspan x="566" dy="0">“A cheque someone gave me bounced. What can I do?”</tspan></text>
+<circle cx="1314" cy="1208" r="22" fill="#6D3BF5" opacity="1"/>
+<text x="1314" y="1214" font-family="Inter" font-size="18" font-weight="700" letter-spacing="0" fill="#FFFFFF" text-anchor="middle" opacity="1"><tspan x="1314" dy="0">→</tspan></text>
+<line x1="96" y1="1254" x2="1344" y2="1254" stroke="#E4E1EE" stroke-width="1"/>
+<text x="96" y="1316" font-family="Inter" font-size="15" font-weight="700" letter-spacing="1" fill="#0FB5A3" text-anchor="start" opacity="1"><tspan x="96" dy="0">03</tspan></text>
+<text x="186" y="1320" font-family="Bricolage Grotesque" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="186" dy="0">Online fraud</tspan></text>
+<text x="1314" y="1308" font-family="Inter" font-size="22" font-weight="500" letter-spacing="0" fill="#5E5A76" text-anchor="middle" opacity="1"><tspan x="1314" dy="0">→</tspan></text>
+<line x1="96" y1="1346" x2="1344" y2="1346" stroke="#E4E1EE" stroke-width="1"/>
+<text x="96" y="1408" font-family="Inter" font-size="15" font-weight="700" letter-spacing="1" fill="#0FB5A3" text-anchor="start" opacity="1"><tspan x="96" dy="0">04</tspan></text>
+<text x="186" y="1412" font-family="Bricolage Grotesque" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="186" dy="0">Police &amp; FIR</tspan></text>
+<text x="1314" y="1400" font-family="Inter" font-size="22" font-weight="500" letter-spacing="0" fill="#5E5A76" text-anchor="middle" opacity="1"><tspan x="1314" dy="0">→</tspan></text>
+<line x1="96" y1="1438" x2="1344" y2="1438" stroke="#E4E1EE" stroke-width="1"/>
+<text x="96" y="1500" font-family="Inter" font-size="15" font-weight="700" letter-spacing="1" fill="#0FB5A3" text-anchor="start" opacity="1"><tspan x="96" dy="0">05</tspan></text>
+<text x="186" y="1504" font-family="Bricolage Grotesque" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="186" dy="0">Faulty product</tspan></text>
+<text x="1314" y="1492" font-family="Inter" font-size="22" font-weight="500" letter-spacing="0" fill="#5E5A76" text-anchor="middle" opacity="1"><tspan x="1314" dy="0">→</tspan></text>
+<line x1="96" y1="1530" x2="1344" y2="1530" stroke="#E4E1EE" stroke-width="1"/>
+<text x="96" y="1592" font-family="Inter" font-size="15" font-weight="700" letter-spacing="1" fill="#0FB5A3" text-anchor="start" opacity="1"><tspan x="96" dy="0">06</tspan></text>
+<text x="186" y="1596" font-family="Bricolage Grotesque" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="186" dy="0">Salary not paid</tspan></text>
+<text x="1314" y="1584" font-family="Inter" font-size="22" font-weight="500" letter-spacing="0" fill="#5E5A76" text-anchor="middle" opacity="1"><tspan x="1314" dy="0">→</tspan></text>
+<line x1="96" y1="1622" x2="1344" y2="1622" stroke="#E4E1EE" stroke-width="1"/>
+<text x="96" y="1684" font-family="Inter" font-size="15" font-weight="700" letter-spacing="1" fill="#0FB5A3" text-anchor="start" opacity="1"><tspan x="96" dy="0">07</tspan></text>
+<text x="186" y="1688" font-family="Bricolage Grotesque" font-size="40" font-weight="700" letter-spacing="-1.2" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="186" dy="0">Marriage &amp; family</tspan></text>
+<text x="1314" y="1676" font-family="Inter" font-size="22" font-weight="500" letter-spacing="0" fill="#5E5A76" text-anchor="middle" opacity="1"><tspan x="1314" dy="0">→</tspan></text>
+<line x1="96" y1="1714" x2="1344" y2="1714" stroke="#E4E1EE" stroke-width="1"/></svg>

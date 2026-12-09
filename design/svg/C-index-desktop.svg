@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1820" viewBox="0 0 1440 1820"><defs></defs><rect x="0" y="0" width="1440" height="1820" rx="0" fill="#F7F6FB" opacity="1"/>
+<rect x="96" y="17" width="34" height="34" rx="10.2" fill="#6D3BF5" opacity="1"/>
+<path d="M113.0 24.083333333333336V43.91666666666667M106.625 44.625h12.75M103.08333333333333 28.333333333333336h19.833333333333336" fill="none" stroke="#FFFFFF" stroke-width="2.8333333333333335" stroke-linecap="round" opacity="1"/>
+<path d="M103.08333333333333 28.333333333333336 99.96666666666667 35.41666666666667a3.2583333333333333 3.2583333333333333 0 0 0 6.233333333333334 0zM122.91666666666667 28.333333333333336 119.8 35.41666666666667a3.2583333333333333 3.2583333333333333 0 0 0 6.233333333333334 0z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.266666666666667" stroke-linecap="round" opacity="0.35"/>
+<circle cx="113.0" cy="24.083333333333336" r="1.8416666666666668" fill="#5EEAD4" opacity="1"/>
+<text x="142" y="41" font-family="Bricolage Grotesque" font-size="22" font-weight="800" letter-spacing="-0.5" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="142" dy="0">Nyaya</tspan></text>
+<text x="396" y="40" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="0.82"><tspan x="396" dy="0">Ask</tspan></text>
+<text x="455.8" y="40" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="0.82"><tspan x="455.8" dy="0">IPC → BNS</tspan></text>
+<text x="567.2" y="40" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="0.82"><tspan x="567.2" dy="0">Your rights</tspan></text>
+<text x="695.8000000000001" y="40" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="0.82"><tspan x="695.8000000000001" dy="0">Students</tspan></text>
+<text x="798.6" y="40" font-family="Inter" font-size="15" font-weight="500" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="0.82"><tspan x="798.6" dy="0">All tools</tspan></text>
+<rect x="1134" y="14" width="104" height="40" rx="20" fill="none" stroke="#E4E1EE" stroke-width="1" opacity="1"/>
+<text x="1186" y="39" font-family="Inter" font-size="14" font-weight="600" letter-spacing="0" fill="#140F2B" text-anchor="middle" opacity="1"><tspan x="1186" dy="0">हिन्दी</tspan></text>
+<rect x="1250" y="14" width="94" height="40" rx="20" fill="#140F2B" opacity="1"/>
+<text x="1297" y="39" font-family="Inter" font-size="14" font-weight="700" letter-spacing="0" fill="#FFFFFF" text-anchor="middle" opacity="1"><tspan x="1297" dy="0">Sign in</tspan></text>
+<line x1="96" y1="78" x2="1344" y2="78" stroke="#E4E1EE" stroke-width="1"/>
+<text x="96" y="150" font-family="Inter" font-size="12" font-weight="700" letter-spacing="2" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="96" dy="0">INDEX</tspan></text>
+<rect x="80" y="156" width="330" height="76" rx="14" fill="#EFEAFF" opacity="1"/>
+<rect x="80" y="156" width="5" height="76" rx="2" fill="#6D3BF5" opacity="1"/>
+<text x="96" y="196" font-family="Bricolage Grotesque" font-size="34" font-weight="800" letter-spacing="-1" fill="#6D3BF5" text-anchor="start" opacity="1"><tspan x="96" dy="0">Home</tspan></text>
+<text x="96" y="220" font-family="Inter" font-size="13.5" font-weight="500" letter-spacing="0" fill="#4B22C9" text-anchor="start" opacity="1"><tspan x="96" dy="0">rent, deposit, eviction</tspan></text>
+<text x="392" y="194" font-family="Inter" font-size="20" font-weight="700" letter-spacing="0" fill="#6D3BF5" text-anchor="end" opacity="1"><tspan x="392" dy="0">→</tspan></text>
+<text x="96" y="288" font-family="Bricolage Grotesque" font-size="34" font-weight="700" letter-spacing="-1" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="96" dy="0">Money</tspan></text>
+<text x="96" y="312" font-family="Inter" font-size="13.5" font-weight="500" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="96" dy="0">cheques, loans, fraud</tspan></text>
+<text x="392" y="286" font-family="Inter" font-size="20" font-weight="700" letter-spacing="0" fill="#6D3BF5" text-anchor="end" opacity="1"><tspan x="392" dy="0"></tspan></text>
+<text x="96" y="380" font-family="Bricolage Grotesque" font-size="34" font-weight="700" letter-spacing="-1" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="96" dy="0">Police</tspan></text>
+<text x="96" y="404" font-family="Inter" font-size="13.5" font-weight="500" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="96" dy="0">FIR, arrest, bail</tspan></text>
+<text x="392" y="378" font-family="Inter" font-size="20" font-weight="700" letter-spacing="0" fill="#6D3BF5" text-anchor="end" opacity="1"><tspan x="392" dy="0"></tspan></text>
+<text x="96" y="472" font-family="Bricolage Grotesque" font-size="34" font-weight="700" letter-spacing="-1" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="96" dy="0">Work</tspan></text>
+<text x="96" y="496" font-family="Inter" font-size="13.5" font-weight="500" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="96" dy="0">salary, dismissal</tspan></text>
+<text x="392" y="470" font-family="Inter" font-size="20" font-weight="700" letter-spacing="0" fill="#6D3BF5" text-anchor="end" opacity="1"><tspan x="392" dy="0"></tspan></text>
+<text x="96" y="564" font-family="Bricolage Grotesque" font-size="34" font-weight="700" letter-spacing="-1" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="96" dy="0">Family</tspan></text>
+<text x="96" y="588" font-family="Inter" font-size="13.5" font-weight="500" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="96" dy="0">marriage, divorce, custody</tspan></text>
+<text x="392" y="562" font-family="Inter" font-size="20" font-weight="700" letter-spacing="0" fill="#6D3BF5" text-anchor="end" opacity="1"><tspan x="392" dy="0"></tspan></text>
+<text x="96" y="656" font-family="Bricolage Grotesque" font-size="34" font-weight="700" letter-spacing="-1" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="96" dy="0">Shopping</tspan></text>
+<text x="96" y="680" font-family="Inter" font-size="13.5" font-weight="500" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="96" dy="0">refunds, defects</tspan></text>
+<text x="392" y="654" font-family="Inter" font-size="20" font-weight="700" letter-spacing="0" fill="#6D3BF5" text-anchor="end" opacity="1"><tspan x="392" dy="0"></tspan></text>
+<line x1="470" y1="110" x2="470" y2="860" stroke="#E4E1EE" stroke-width="1"/>
+<text x="540" y="200" font-family="Bricolage Grotesque" font-size="76" font-weight="800" letter-spacing="-3" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="540" dy="0">Home &amp; rent.</tspan></text>
+<text x="540" y="252" font-family="Inter" font-size="18" font-weight="400" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="540" dy="0">Ask anything about renting. Answers cite the judgment or Act.</tspan></text>
+<rect x="540" y="296" width="804" height="68" rx="34.0" fill="#6D3BF5" opacity="0.12"/>
+<rect x="540" y="290" width="804" height="68" rx="34.0" fill="#FFFFFF" stroke="#6D3BF5" stroke-width="1.5" opacity="1"/>
+<text x="570" y="330.0" font-family="Inter" font-size="17" font-weight="400" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="570" dy="0">Can my landlord throw me out without notice?</tspan></text>
+<circle cx="1194" cy="324.0" r="20" fill="#EFEAFF" opacity="1"/>
+<path d="M1194 315.0v10M1187 325.0a7 7 0 0 0 14 0M1194 332.0v4" fill="none" stroke="#6D3BF5" stroke-width="2" stroke-linecap="round" opacity="1"/>
+<rect x="1226" y="298" width="110" height="52" rx="26.0" fill="#6D3BF5" opacity="1"/>
+<text x="1281" y="330.0" font-family="Inter" font-size="16" font-weight="700" letter-spacing="0" fill="#FFFFFF" text-anchor="middle" opacity="1"><tspan x="1281" dy="0">Ask  →</tspan></text>
+<text x="540" y="420" font-family="Inter" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="540" dy="0">EXAMPLE ANSWER</tspan></text>
+<text x="540" y="462" font-family="Inter" font-size="20" font-weight="400" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="540" dy="0">No. A landlord cannot put you out by force; they must go through the legal</tspan><tspan x="540" dy="34">process.¹ For a month-to-month tenancy, 15 days&#x27; written notice is the default,²</tspan><tspan x="540" dy="34">unless your agreement or state rent law says otherwise.</tspan></text>
+<line x1="540" y1="600" x2="1344" y2="600" stroke="#E4E1EE" stroke-width="1"/>
+<rect x="540" y="626" width="380" height="84" rx="16" fill="#FFFFFF" stroke="#E4E1EE" stroke-width="1" opacity="1"/>
+<rect x="540" y="626" width="5" height="84" rx="2" fill="#0FB5A3" opacity="1"/>
+<text x="562" y="652" font-family="Inter" font-size="11" font-weight="700" letter-spacing="1" fill="#0FB5A3" text-anchor="start" opacity="1"><tspan x="562" dy="0">¹ SUPREME COURT</tspan></text>
+<text x="562" y="676" font-family="Inter" font-size="16" font-weight="700" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="562" dy="0">Rame Gowda v. Varadappa Naidu</tspan></text>
+<text x="562" y="696" font-family="Inter" font-size="13" font-weight="400" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="562" dy="0">(2004) 1 SCC 769</tspan></text>
+<rect x="944" y="626" width="380" height="84" rx="16" fill="#FFFFFF" stroke="#E4E1EE" stroke-width="1" opacity="1"/>
+<rect x="944" y="626" width="5" height="84" rx="2" fill="#0FB5A3" opacity="1"/>
+<text x="966" y="652" font-family="Inter" font-size="11" font-weight="700" letter-spacing="1" fill="#0FB5A3" text-anchor="start" opacity="1"><tspan x="966" dy="0">² CENTRAL ACT</tspan></text>
+<text x="966" y="676" font-family="Inter" font-size="16" font-weight="700" letter-spacing="0" fill="#140F2B" text-anchor="start" opacity="1"><tspan x="966" dy="0">Transfer of Property Act · s. 106</tspan></text>
+<text x="966" y="696" font-family="Inter" font-size="13" font-weight="400" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="966" dy="0">Notice to end a lease</tspan></text>
+<text x="540" y="760" font-family="Inter" font-size="14" font-weight="500" letter-spacing="0" fill="#5E5A76" text-anchor="start" opacity="1"><tspan x="540" dy="0">Information, not legal advice.  Need a free lawyer?</tspan></text>
+<text x="892" y="760" font-family="Inter" font-size="14" font-weight="700" letter-spacing="0" fill="#0FB5A3" text-anchor="start" opacity="1"><tspan x="892" dy="0">Call 15100</tspan></text>
+<rect x="0" y="900" width="1440" height="920" rx="0" fill="#140F2B" opacity="1"/>
+<text x="96" y="1016" font-family="Bricolage Grotesque" font-size="54" font-weight="800" letter-spacing="-2" fill="#FFFFFF" text-anchor="start" opacity="1"><tspan x="96" dy="0">Everything else, in one index.</tspan></text>
+<line x1="96" y1="1100" x2="696" y2="1100" stroke="#2E2850" stroke-width="1"/>
+<text x="96" y="1166" font-family="Bricolage Grotesque" font-size="38" font-weight="700" letter-spacing="-1.2" fill="#5EEAD4" text-anchor="start" opacity="1"><tspan x="96" dy="0">Notice decoder</tspan></text>
+<text x="96" y="1200" font-family="Inter" font-size="16" font-weight="400" letter-spacing="0" fill="#A9A3C7" text-anchor="start" opacity="1"><tspan x="96" dy="0">Photo of a notice → plain words</tspan></text>
+<text x="696" y="1164" font-family="Inter" font-size="24" font-weight="600" letter-spacing="0" fill="#5EEAD4" text-anchor="end" opacity="1"><tspan x="696" dy="0">→</tspan></text>
+<line x1="736" y1="1100" x2="1336" y2="1100" stroke="#2E2850" stroke-width="1"/>
+<text x="736" y="1166" font-family="Bricolage Grotesque" font-size="38" font-weight="700" letter-spacing="-1.2" fill="#FFFFFF" text-anchor="start" opacity="1"><tspan x="736" dy="0">IPC → BNS</tspan></text>
+<text x="736" y="1200" font-family="Inter" font-size="16" font-weight="400" letter-spacing="0" fill="#A9A3C7" text-anchor="start" opacity="1"><tspan x="736" dy="0">Old section to new</tspan></text>
+<text x="1336" y="1164" font-family="Inter" font-size="24" font-weight="600" letter-spacing="0" fill="#5EEAD4" text-anchor="end" opacity="1"><tspan x="1336" dy="0">→</tspan></text>
+<line x1="96" y1="1250" x2="696" y2="1250" stroke="#2E2850" stroke-width="1"/>
+<text x="96" y="1316" font-family="Bricolage Grotesque" font-size="38" font-weight="700" letter-spacing="-1.2" fill="#FFFFFF" text-anchor="start" opacity="1"><tspan x="96" dy="0">Legal aid check</tspan></text>
+<text x="96" y="1350" font-family="Inter" font-size="16" font-weight="400" letter-spacing="0" fill="#A9A3C7" text-anchor="start" opacity="1"><tspan x="96" dy="0">Free lawyer? 15100</tspan></text>
+<text x="696" y="1314" font-family="Inter" font-size="24" font-weight="600" letter-spacing="0" fill="#5EEAD4" text-anchor="end" opacity="1"><tspan x="696" dy="0">→</tspan></text>
+<line x1="736" y1="1250" x2="1336" y2="1250" stroke="#2E2850" stroke-width="1"/>
+<text x="736" y="1316" font-family="Bricolage Grotesque" font-size="38" font-weight="700" letter-spacing="-1.2" fill="#5EEAD4" text-anchor="start" opacity="1"><tspan x="736" dy="0">Templates</tspan></text>
+<text x="736" y="1350" font-family="Inter" font-size="16" font-weight="400" letter-spacing="0" fill="#A9A3C7" text-anchor="start" opacity="1"><tspan x="736" dy="0">RTI, consumer, rent</tspan></text>
+<text x="1336" y="1314" font-family="Inter" font-size="24" font-weight="600" letter-spacing="0" fill="#5EEAD4" text-anchor="end" opacity="1"><tspan x="1336" dy="0">→</tspan></text>
+<line x1="96" y1="1400" x2="696" y2="1400" stroke="#2E2850" stroke-width="1"/>
+<text x="96" y="1466" font-family="Bricolage Grotesque" font-size="38" font-weight="700" letter-spacing="-1.2" fill="#FFFFFF" text-anchor="start" opacity="1"><tspan x="96" dy="0">Deadlines</tspan></text>
+<text x="96" y="1500" font-family="Inter" font-size="16" font-weight="400" letter-spacing="0" fill="#A9A3C7" text-anchor="start" opacity="1"><tspan x="96" dy="0">Last day to file</tspan></text>
+<text x="696" y="1464" font-family="Inter" font-size="24" font-weight="600" letter-spacing="0" fill="#5EEAD4" text-anchor="end" opacity="1"><tspan x="696" dy="0">→</tspan></text>
+<line x1="736" y1="1400" x2="1336" y2="1400" stroke="#2E2850" stroke-width="1"/>
+<text x="736" y="1466" font-family="Bricolage Grotesque" font-size="38" font-weight="700" letter-spacing="-1.2" fill="#FFFFFF" text-anchor="start" opacity="1"><tspan x="736" dy="0">Moot practice</tspan></text>
+<text x="736" y="1500" font-family="Inter" font-size="16" font-weight="400" letter-spacing="0" fill="#A9A3C7" text-anchor="start" opacity="1"><tspan x="736" dy="0">A bench that pushes back</tspan></text>
+<text x="1336" y="1464" font-family="Inter" font-size="24" font-weight="600" letter-spacing="0" fill="#5EEAD4" text-anchor="end" opacity="1"><tspan x="1336" dy="0">→</tspan></text>
+<line x1="96" y1="1550" x2="696" y2="1550" stroke="#2E2850" stroke-width="1"/>
+<text x="96" y="1616" font-family="Bricolage Grotesque" font-size="38" font-weight="700" letter-spacing="-1.2" fill="#5EEAD4" text-anchor="start" opacity="1"><tspan x="96" dy="0">Compare cases</tspan></text>
+<text x="96" y="1650" font-family="Inter" font-size="16" font-weight="400" letter-spacing="0" fill="#A9A3C7" text-anchor="start" opacity="1"><tspan x="96" dy="0">Two judgments side by side</tspan></text>
+<text x="696" y="1614" font-family="Inter" font-size="24" font-weight="600" letter-spacing="0" fill="#5EEAD4" text-anchor="end" opacity="1"><tspan x="696" dy="0">→</tspan></text>
+<line x1="736" y1="1550" x2="1336" y2="1550" stroke="#2E2850" stroke-width="1"/>
+<text x="736" y="1616" font-family="Bricolage Grotesque" font-size="38" font-weight="700" letter-spacing="-1.2" fill="#FFFFFF" text-anchor="start" opacity="1"><tspan x="736" dy="0">Acts</tspan></text>
+<text x="736" y="1650" font-family="Inter" font-size="16" font-weight="400" letter-spacing="0" fill="#A9A3C7" text-anchor="start" opacity="1"><tspan x="736" dy="0">Read section by section</tspan></text>
+<text x="1336" y="1614" font-family="Inter" font-size="24" font-weight="600" letter-spacing="0" fill="#5EEAD4" text-anchor="end" opacity="1"><tspan x="1336" dy="0">→</tspan></text></svg>

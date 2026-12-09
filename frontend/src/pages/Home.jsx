@@ -4,14 +4,13 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { authFetch } from "../authFetch";
 import { useAuth } from "../AuthContext";
-import TriviaGame from "../games/TriviaGame";
-import LatinMatchGame from "../games/LatinMatchGame";
-import VerdictGame from "../games/VerdictGame";
 import OnThisDay from "../components/OnThisDay";
-import Pipeline from "../ui/Pipeline";
 import Reveal from "../ui/Reveal";
-import Scales from "../ui/Scales";
-import HeroFeatures from "../ui/HeroFeatures";
+import SampleReceipt from "../ui/SampleReceipt";
+import { SituationIndex, ToolIndex } from "../ui/HomeIndex";
+import LiveRibbon from "../ui/LiveRibbon";
+import LegalArcade from "../ui/LegalArcade";
+import QuickToolModal from "../ui/QuickToolModal";
 import { playSonar } from "../sound";
 import { pulseCurrents, smoothScrollTo } from "../ui/motion";
 import { API_URL, apiFetch, responseError, linkCitations, getLang } from "../api";
@@ -26,7 +25,6 @@ import { PRO_ON, WHATSAPP_URL, WA_DAILY } from "../config";
 import { oldLawRefs } from "../codeMap";
 import { sectionPath } from "../lawCodes";
 import { courtWeight } from "../ui/courtWeight";
-
 
 const QUESTION_POOL = [
   "What did the court decide about specific performance of a contract?",
@@ -47,9 +45,10 @@ const HISTORY_KEY = "nyaya-search-history";
 const MODE_KEY = "nyaya-home-mode";
 
 function readMode() {
-  try { return localStorage.getItem(MODE_KEY) === "ask" ? "ask" : "story"; } catch { return "story"; }
+  try {
+    return localStorage.getItem(MODE_KEY) === "ask" ? "ask" : "story";
+  } catch { return "story"; }
 }
-
 
 function relevance(sources) {
   const scores = sources.map((s) => (typeof s.score === "number" ? s.score : null));
@@ -64,11 +63,8 @@ function relevance(sources) {
 function readHistory() {
   try {
     const raw = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-    // Older versions stored plain strings
     return raw.map((r) => (typeof r === "string" ? { q: r } : r)).filter((r) => r && r.q);
-  } catch {
-    return [];
-  }
+  } catch { return []; }
 }
 
 export default function Home() {
@@ -76,10 +72,13 @@ export default function Home() {
   const location = useLocation();
   const { user } = useAuth();
 
-  const [mode, setModeState] = useState(readMode); // story: "What happened?" | ask: a legal question
+  const [mode, setModeState] = useState(readMode); // story | ask
+  const [quickModal, setQuickModal] = useState(null);
+  const [citePreview, setCitePreview] = useState(null);
+
   const [question, setQuestion] = useState("");
   const [asked, setAsked] = useState("");
-  const [phase, setPhase] = useState("idle"); // idle | running | writing | done | error
+  const [phase, setPhase] = useState("idle");
   const [step, setStep] = useState(0);
   const [timings, setTimings] = useState({});
   const [answer, setAnswer] = useState("");
@@ -104,11 +103,11 @@ export default function Home() {
   const [filterDocType, setFilterDocType] = useState("");
   const [readingLevel, setReadingLevel] = useState("standard");
   const [askHint, setAskHint] = useState("");
-  const [thread, setThread] = useState([]); // earlier turns of this conversation
-  const [check, setCheck] = useState(null); // the server's citation check
+  const [thread, setThread] = useState([]);
+  const [check, setCheck] = useState(null);
   const [followUp, setFollowUp] = useState("");
   const [shareStatus, setShareStatus] = useState("");
-  const [shareLink, setShareLink] = useState(null); // { id, token, public }
+  const [shareLink, setShareLink] = useState(null);
   const [upgradeHint, setUpgradeHint] = useState(false);
 
   const timers = useRef([]);
@@ -118,6 +117,7 @@ export default function Home() {
   const widths = useMemo(() => relevance(sources), [sources]);
   const settingsCount = [filterYear, filterCourt, filterDocType].filter(Boolean).length;
   const pipeStatus = busy ? "running" : phase === "done" ? "answered" : phase === "error" ? "error" : "ready";
+  
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
@@ -141,7 +141,7 @@ export default function Home() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: q }),
-      }).catch(() => {}); // best effort; local history covers signed-out use
+      }).catch(() => {});
     }
   }
 
@@ -156,6 +156,7 @@ export default function Home() {
     setShareStatus("");
     setShareLink(null);
     setUpgradeHint(false);
+    setCitePreview(null);
 
     setQuestion(q);
     setAsked(q);
@@ -173,8 +174,6 @@ export default function Home() {
     setStep(0);
     pulseCurrents(1);
 
-    // The first stages run inside the server before anything streams back, so
-    // the diagram paces them; measured timings arrive with the sources.
     timers.current.forEach(clearTimeout);
     timers.current = [
       setTimeout(() => setStep((s) => Math.max(s, 1)), 350),
@@ -222,6 +221,7 @@ export default function Home() {
         const total = performance.now() - t0;
         setTimings((prev) => ({ ...prev, total }));
         setPhase("done");
+        window.dispatchEvent(new CustomEvent("nyaya:answered"));
         setStep(5);
         playSonar();
         pulseCurrents(0.6);
@@ -236,7 +236,6 @@ export default function Home() {
           const seen = new Set();
           const unique = (msg.sources || []).filter((s) => !seen.has(s.case_id) && seen.add(s.case_id));
           setSources(unique);
-          // Retrieval is one server call: the time to sources covers stages 1-3
           setTimings({ 3: performance.now() - t0 });
           setStep(4);
           requestAnimationFrame(() => smoothScrollTo(resultRef.current));
@@ -316,10 +315,7 @@ export default function Home() {
   }
 
   async function toggleFavorite(s) {
-    if (!user) {
-      navigate("/account");
-      return;
-    }
+    if (!user) { navigate("/account"); return; }
     const isFav = favorited[s.case_id];
     setFavorited((prev) => ({ ...prev, [s.case_id]: !isFav }));
     try {
@@ -345,7 +341,6 @@ export default function Home() {
     } catch { /* clipboard blocked */ }
   }
 
-  // One link per answer: "Share link" and "Send on WhatsApp" reuse it.
   async function ensureLink() {
     if (shareLink) return `${window.location.origin}/a/${shareLink.id}`;
     const res = await apiFetch(`${API_URL}/share`, {
@@ -389,18 +384,14 @@ export default function Home() {
         body: JSON.stringify({ token: prev.token, public: makePublic }),
       });
       if (!res.ok) throw await responseError(res);
-    } catch {
-      setShareLink(prev);
-    }
+    } catch { setShareLink(prev); }
   }
 
   async function copyAnswer() {
     try {
       await navigator.clipboard.writeText(`Q: ${asked}\n\n${answer}`);
       setCopyStatus("Copied");
-    } catch {
-      setCopyStatus("Couldn't copy");
-    }
+    } catch { setCopyStatus("Couldn't copy"); }
     setTimeout(() => setCopyStatus(""), 2000);
   }
 
@@ -431,12 +422,29 @@ export default function Home() {
     setTimeout(() => setHighlight(null), 2200);
   }
 
+  function openCitePreview(n) {
+    if (sources[n - 1]) {
+      setCitePreview((prev) => (prev === n ? null : n));
+      setHighlight(n);
+      setTimeout(() => setHighlight(null), 2000);
+    } else {
+      jumpToSource(n);
+    }
+  }
+
+  const previewSource = citePreview ? sources[citePreview - 1] : null;
+
   const markdownComponents = {
     a({ href, children }) {
       if (href && href.startsWith("#src-")) {
         const n = Number(href.slice(5));
         return (
-          <button type="button" className="cite-chip" onClick={() => jumpToSource(n)}>
+          <button
+            type="button"
+            className="cite-chip"
+            aria-expanded={citePreview === n}
+            onClick={() => openCitePreview(n)}
+          >
             {children}
           </button>
         );
@@ -447,137 +455,145 @@ export default function Home() {
 
   return (
     <main id="main" className="home">
-      {/* ---------- Hero ---------- */}
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-scrim" aria-hidden="true" />
-
-        <div className="hero-copy">
-          <p className="pill enter" style={{ "--d": 0 }}>
-            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M3 14.5h10M2 5h12M2 5l-1.5 4.5a2 2 0 0 0 3 0L2 5Zm12 0-1.5 4.5a2 2 0 0 0 3 0L14 5Z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            Supreme Court · High Courts · Central Acts
-            <span className="pill-chip">beta</span>
-          </p>
-          <h1 id="hero-title" className="hero-title">
-            <span className="line"><span style={{ "--d": 1 }}>Indian law,</span></span>
-            <span className="line"><span style={{ "--d": 2 }}>answered with</span></span>
-            <span className="line"><span style={{ "--d": 3 }}><em>receipts.</em></span></span>
+      {/* ==================== UNIFIED ARCHITECTURAL OPENING HERO ==================== */}
+      <section className="hero-unified" aria-labelledby="hero-title">
+        <div className="hero-unified-inner">
+          <div className="hx-main">
+          <h1 id="hero-title" className="hero-unified-title">
+            <span className="line"><span style={{ "--d": 1 }}>Ask Indian law.</span></span>
+            <span className="line"><span style={{ "--d": 2 }}>Get the <em>receipts.</em></span></span>
           </h1>
-          <p className="hero-lede enter" style={{ "--d": 4 }}>
-            Tell Nyaya what happened, or ask a legal question, in English, Hindi or six more Indian languages. It reads the
-            judgments and the Acts, and every line of the answer points back to the passage it came from. No login.
+
+          <p className="hero-unified-lede enter" style={{ "--d": 3 }}>
+            Plain answers in 8 languages, with the source behind each one.
           </p>
 
-          <div className="segmented home-mode enter" style={{ "--d": 5 }} role="group" aria-label="How do you want to start?">
-            <button type="button" aria-pressed={mode === "story"} onClick={() => setMode("story")}>Something happened</button>
-            <button type="button" aria-pressed={mode === "ask"} onClick={() => setMode("ask")}>I have a legal question</button>
-          </div>
-
-          {mode === "story" && (
-            <div className="enter" style={{ "--d": 5 }}>
-              <SituationBox onAsk={askFromStory} />
-              <div className="ask-tools situation-tools"><LangToggle /></div>
-            </div>
-          )}
-
-          {mode === "ask" && <form className="ask enter" style={{ "--d": 5 }} onSubmit={handleSubmit} role="search">
-            <label className="sr-only" htmlFor="home-question">Your legal question</label>
-            <div className="ask-row">
-              <input
-                id="home-question"
-                type="text"
-                value={question}
-                onChange={(e) => { setQuestion(e.target.value); if (askHint) setAskHint(""); }}
-                aria-invalid={askHint ? true : undefined}
-                aria-describedby={askHint ? "ask-hint" : undefined}
-                maxLength={600}
-                placeholder="Can a landlord evict a tenant without notice?"
-                autoComplete="off"
-              />
-              <MicButton onText={(t) => { setQuestion(t); if (askHint) setAskHint(""); }} />
-              <button type="submit" className="btn btn--lime" disabled={busy}>
-                {busy ? "Searching…" : "Ask"}
-                <span className="btn-arrow" aria-hidden="true">
-                  <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </span>
-              </button>
+          {/* Sleek Single Unified Ask Console */}
+          <div className="hero-console enter" style={{ "--d": 4 }}>
+            <div className="hero-console-tabs" role="group" aria-label="How do you want to start?">
+              <button type="button" aria-pressed={mode === "story"} onClick={() => setMode("story")}>Something happened</button>
+              <button type="button" aria-pressed={mode === "ask"} onClick={() => setMode("ask")}>Ask a question</button>
             </div>
 
-            {askHint && <p id="ask-hint" className="ask-hint" role="alert">{askHint}</p>}
-
-            <div className="ask-tools">
-              <div className="segmented" role="group" aria-label="Answer style">
-                <button type="button" aria-pressed={readingLevel === "standard"} onClick={() => setReadingLevel("standard")}>Standard</button>
-                <button type="button" aria-pressed={readingLevel === "simple"} onClick={() => setReadingLevel("simple")}>Explain simply</button>
-              </div>
-              <LangToggle />
-              <button type="button" className="btn btn--ghost btn--sm" aria-expanded={showSettings} aria-controls="ask-settings" onClick={() => setShowSettings((s) => !s)}>
-                Filters{settingsCount > 0 ? ` · ${settingsCount}` : ""}
-              </button>
-              <button type="button" className="btn btn--ghost btn--sm" onClick={surprise} disabled={busy}>Surprise me</button>
-            </div>
-
-            {showSettings && (
-              <div id="ask-settings" className="settings">
-                <div className="field">
-                  <label htmlFor="filter-year">Year</label>
-                  <input id="filter-year" type="number" inputMode="numeric" placeholder="Any" value={filterYear} onChange={(e) => setFilterYear(e.target.value)} />
-                </div>
-                <div className="field">
-                  <label htmlFor="filter-court">Court</label>
-                  <select id="filter-court" value={filterCourt} onChange={(e) => setFilterCourt(e.target.value)}>
-                    <option value="">All courts</option>
-                    <option value="Supreme Court of India">Supreme Court of India</option>
-                    <option value="Bombay High Court">Bombay High Court</option>
-                    <option value="Delhi High Court">Delhi High Court</option>
-                    <option value="Madras High Court">Madras High Court</option>
-                    <option value="Karnataka High Court">Karnataka High Court</option>
-                    <option value="Allahabad High Court">Allahabad High Court</option>
-                    <option value="Calcutta High Court">Calcutta High Court</option>
-                  </select>
-                </div>
-                <div className="field">
-                  <label htmlFor="filter-doctype">Search in</label>
-                  <select id="filter-doctype" value={filterDocType} onChange={(e) => setFilterDocType(e.target.value)}>
-                    <option value="">Judgments and Acts</option>
-                    <option value="judgment">Judgments only</option>
-                    <option value="statute">Acts only</option>
-                  </select>
+            {mode === "story" && (
+              <div className="hero-console-panel">
+                <SituationBox onAsk={askFromStory} />
+                <div className="hero-console-foot">
+                  <LangToggle />
+                  <button type="button" className="hero-console-link" onClick={() => setQuickModal("ipc")}>IPC ↔ BNS lookup</button>
                 </div>
               </div>
             )}
-          </form>}
 
-          <p className="hero-fine mono enter" style={{ "--d": 6 }}>free / no sign-up / research help, not legal advice</p>
-          <a className="wa-cta enter" style={{ "--d": 7 }} href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
-            Ask on WhatsApp instead
-          </a>
-          <a className="wa-daily mono enter" style={{ "--d": 7 }} href={WA_DAILY} target="_blank" rel="noreferrer" onClick={() => trackEvent("wa_daily_join")}>
-            or get one useful law a day on WhatsApp →
-          </a>
-        </div>
+            {mode === "ask" && (
+              <form className="hero-console-panel ask" onSubmit={handleSubmit} role="search">
+                <label className="sr-only" htmlFor="home-question">Your legal question</label>
+                <div className="ask-row">
+                  <input
+                    id="home-question"
+                    type="text"
+                    value={question}
+                    onChange={(e) => { setQuestion(e.target.value); if (askHint) setAskHint(""); }}
+                    aria-invalid={askHint ? true : undefined}
+                    aria-describedby={askHint ? "ask-hint" : undefined}
+                    maxLength={600}
+                    placeholder="Can a landlord evict a tenant without notice?"
+                    autoComplete="off"
+                  />
+                  <MicButton onText={(t) => { setQuestion(t); if (askHint) setAskHint(""); }} />
+                  <button type="submit" className="btn btn--lime" disabled={busy}>
+                    {busy ? "Searching…" : "Ask"}
+                    <span className="btn-arrow" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    </span>
+                  </button>
+                </div>
 
-        <div className="hero-visual enter" style={{ "--d": 4 }}>
-          <div className="seal" aria-hidden="true">
-            <Scales status={pipeStatus} size={92} />
-            <span className="seal-ring">
-              <svg viewBox="0 0 120 120"><defs><path id="seal-path" d="M60 60 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0" /></defs><text><textPath href="#seal-path">nyaya · justice by reason · every claim cited · nyaya · justice by reason · every claim cited · </textPath></text></svg>
-            </span>
+                {askHint && <p id="ask-hint" className="ask-hint" role="alert">{askHint}</p>}
+
+                <div className="hero-console-foot">
+                  <div className="ask-tools">
+                    <div className="segmented" role="group" aria-label="Answer style">
+                      <button type="button" aria-pressed={readingLevel === "standard"} onClick={() => setReadingLevel("standard")}>Standard</button>
+                      <button type="button" aria-pressed={readingLevel === "simple"} onClick={() => setReadingLevel("simple")}>Explain simply</button>
+                    </div>
+                    <LangToggle />
+                    <button type="button" className="hero-console-link" aria-expanded={showSettings} aria-controls="ask-settings" onClick={() => setShowSettings((s) => !s)}>
+                      Filters{settingsCount > 0 ? ` · ${settingsCount}` : ""}
+                    </button>
+                    <button type="button" className="hero-console-link" onClick={surprise} disabled={busy}>Surprise me</button>
+                  </div>
+                </div>
+
+                {showSettings && (
+                  <div id="ask-settings" className="settings">
+                    <div className="field">
+                      <label htmlFor="filter-year">Year</label>
+                      <input id="filter-year" type="number" inputMode="numeric" placeholder="Any" value={filterYear} onChange={(e) => setFilterYear(e.target.value)} />
+                    </div>
+                    <div className="field">
+                      <label htmlFor="filter-court">Court</label>
+                      <select id="filter-court" value={filterCourt} onChange={(e) => setFilterCourt(e.target.value)}>
+                        <option value="">All courts</option>
+                        <option value="Supreme Court of India">Supreme Court of India</option>
+                        <option value="Bombay High Court">Bombay High Court</option>
+                        <option value="Delhi High Court">Delhi High Court</option>
+                        <option value="Madras High Court">Madras High Court</option>
+                        <option value="Karnataka High Court">Karnataka High Court</option>
+                        <option value="Allahabad High Court">Allahabad High Court</option>
+                        <option value="Calcutta High Court">Calcutta High Court</option>
+                      </select>
+                    </div>
+                    <div className="field">
+                      <label htmlFor="filter-doctype">Search in</label>
+                      <select id="filter-doctype" value={filterDocType} onChange={(e) => setFilterDocType(e.target.value)}>
+                        <option value="">Judgments and Acts</option>
+                        <option value="judgment">Judgments only</option>
+                        <option value="statute">Acts only</option>
+                      </select>
+                    </div>
+                  </div>
+                )}
+              </form>
+            )}
           </div>
-          <Pipeline
-            step={step}
-            status={pipeStatus}
-            question={asked}
-            timings={timings}
-            log={history}
-            onReplay={(q) => runSearch(q)}
-          />
+
+          <div className="hx-actions enter" style={{ "--d": 5 }}>
+            <Link to="/notice" className="hx-btn hx-btn--ink">Got a notice? <span aria-hidden="true">→</span></Link>
+            <button type="button" className="hx-btn hx-btn--teal" onClick={() => setQuickModal("aid")}>
+              Free lawyer · 15100
+            </button>
+            <a className="hx-btn" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+              Ask on WhatsApp
+            </a>
+          </div>
+          <p className="hx-fine enter" style={{ "--d": 5 }}>
+            Supreme Court · selected High Courts · central Acts. Information, not legal advice.{" "}
+            <a href={WA_DAILY} target="_blank" rel="noreferrer" onClick={() => trackEvent("wa_daily_join")}>Get 1 law a day</a>
+          </p>
+          </div>
+
+          <SampleReceipt />
         </div>
 
-        <HeroFeatures />
+        {/* Live 5-stage pipeline: a resting demo until a search runs, then the real stages */}
+        {(phase !== "idle" || history.length > 0) && (
+          <div className="hero-open-ribbon">
+            <LiveRibbon
+              step={step}
+              status={pipeStatus}
+              question={asked}
+              timings={timings}
+              log={history}
+              onReplay={(q) => { setMode("ask"); runSearch(q); }}
+            />
+          </div>
+        )}
+
       </section>
 
-      {/* ---------- Result ---------- */}
+      {/* ==================== STREAMED RESULT ==================== */}
       <section ref={resultRef} className={phase === "idle" ? "result result--empty" : "result"} aria-live="polite" aria-busy={busy}>
         {phase !== "idle" && (
           <>
@@ -646,6 +662,30 @@ export default function Home() {
                       )}
                     </div>
                   )}
+
+                  {previewSource && (
+                    <div className="cite-popover" role="region" aria-label={`Preview of Source ${citePreview}`}>
+                      <div>
+                        <p className="mono cite-popover-meta">
+                          SOURCE {String(citePreview).padStart(2, "0")} · {[previewSource.doc_type === "statute" ? "Act" : previewSource.court, previewSource.year].filter(Boolean).join(" · ")}
+                        </p>
+                        <p className="cite-popover-title">{previewSource.title}</p>
+                        <p className="mono cite-popover-cite">{previewSource.citation}</p>
+                      </div>
+                      <div className="cite-popover-actions">
+                        <button type="button" className="btn btn--light btn--sm" onClick={() => copyCitation(previewSource, citePreview - 1)}>
+                          {citationCopied === citePreview - 1 ? "Copied" : "Copy citation"}
+                        </button>
+                        <button type="button" className="btn btn--ghost-dark btn--sm" onClick={() => { jumpToSource(citePreview); setCitePreview(null); }}>
+                          Jump to source ↓
+                        </button>
+                        <button type="button" className="btn btn--ghost-dark btn--sm" onClick={() => setCitePreview(null)} aria-label="Close citation preview">
+                          Close
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
                   {phase === "done" && answer && (
                     <div className="answer-actions">
                       <button type="button" className="btn btn--ghost btn--sm" onClick={copyAnswer}>{copyStatus || "Copy answer"}</button>
@@ -687,9 +727,7 @@ export default function Home() {
                   )}
                   {oldRefs.length > 0 && (
                     <div className="oldlaw" role="note">
-                      <p className="oldlaw-head">
-                        Criminal law changed on 1 July 2024. For offences from that date, these sections are now:
-                      </p>
+                      <p className="oldlaw-head">Criminal law changed on 1 July 2024. For offences from that date, these sections are now:</p>
                       <ul>
                         {oldRefs.map((r) => (
                           <li key={`${r.from}${r.num}`}>
@@ -828,108 +866,40 @@ export default function Home() {
                 </aside>
               </div>
             )}
-            <p className="fine mono">Research help, not legal advice. Check the judgment before you rely on it.</p>
+            <p className="fine mono">
+              Research help, not legal advice. Check the judgment before you rely on it. Free legal aid: <a href="tel:15100" className="text-link">15100 (NALSA / DLSA)</a>.
+            </p>
           </>
         )}
       </section>
 
-      {/* ---------- Tools ---------- */}
-      <section className="block" aria-labelledby="tools-title">
-        <Reveal className="block-head">
-          <div>
-            <p className="pill"><span className="dot" aria-hidden="true" />tools</p>
-            <h2 id="tools-title" className="block-title">Most of research is <em>reading</em>.</h2>
-          </div>
-          <p className="block-lede">
-            Finding the right judgment is half the work. Then you compare it, argue from it and go back to the Act.
-            Nyaya does the reading with you.
-          </p>
-        </Reveal>
+      <SituationIndex
+        onPick={(q) => {
+          setMode("ask");
+          setQuestion(q);
+          smoothScrollTo(document.querySelector(".hero-console"), "center");
+          setTimeout(() => document.getElementById("home-question")?.focus({ preventScroll: true }), 350);
+        }}
+      />
 
-        <div className="bento">
-          <Reveal as={Link} to="/compare" className="card tool tool--wide" style={{ "--i": 0 }}>
-            <div className="tool-copy">
-              <h3>Compare two judgments</h3>
-              <p>Pick any two cases. See how each court reasoned and exactly where they part ways.</p>
-            </div>
-            <div className="mini mini--compare" aria-hidden="true">
-              <div className="mini-case"><span className="mono">case a</span><span className="mini-line" /><span className="mini-line mini-line--short" /></div>
-              <span className="mini-vs mono">vs</span>
-              <div className="mini-case"><span className="mono">case b</span><span className="mini-line" /><span className="mini-line mini-line--short" /></div>
-            </div>
-            <span className="tool-go mono">open compare</span>
-          </Reveal>
+      <ToolIndex />
 
-          <Reveal as={Link} to="/argument-builder" className="card tool" style={{ "--i": 1 }}>
-            <div className="tool-copy">
-              <h3>Build an argument</h3>
-              <p>Describe your side. Get the precedents for it and the ones your opponent will raise.</p>
-            </div>
-            <div className="mini mini--bars" aria-hidden="true">
-              <div><span className="mono">for</span><span className="bar" style={{ "--w": "78%" }} /></div>
-              <div><span className="mono">against</span><span className="bar bar--dim" style={{ "--w": "52%" }} /></div>
-            </div>
-            <span className="tool-go mono">open argument</span>
-          </Reveal>
-
-          <Reveal as={Link} to="/statutes" className="card tool" style={{ "--i": 2 }}>
-            <div className="tool-copy">
-              <h3>Read the Acts</h3>
-              <p>Every indexed Act, section by section, each with a link you can share.</p>
-            </div>
-            <div className="mini mini--rows" aria-hidden="true">
-              <span><b className="mono">§ 10</b><i /></span>
-              <span><b className="mono">§ 23</b><i /></span>
-              <span className="on"><b className="mono">§ 73</b><i /></span>
-            </div>
-            <span className="tool-go mono">open statutes</span>
-          </Reveal>
-
-          <OnThisDay />
-        </div>
+      <section className="block home-otd-block" aria-label="On this day">
+        <OnThisDay />
       </section>
 
-      {/* ---------- Free tools for everyone ---------- */}
-      <section className="block" aria-labelledby="free-title">
-        <Reveal className="block-head">
-          <div>
-            <p className="pill"><span className="dot" aria-hidden="true" />free, no sign-in</p>
-            <h2 id="free-title" className="block-title">Law you can <em>use today</em>.</h2>
-          </div>
-          <p className="block-lede">The new criminal codes, your rights in plain words (also in Hindi), and documents you can fill in and print.</p>
-        </Reveal>
-        <ul className="tile-grid">
-          {[
-            ["/convert", "IPC ↔ BNS converter", "Type IPC 420, get BNS 318, with both texts side by side."],
-            ["/rights", "Know your rights", "Arrest, FIR, bail, tenants, consumers. English and हिन्दी."],
-            ["/templates", "Free templates", "RTI, consumer complaint, cheque-bounce notice, rent agreement."],
-            ["/students", "Student mode", "Case briefs, a moot bench that pushes back, and quizzes."],
-          ].map(([to, name, sub], i) => (
-            <li key={to}>
-              <Reveal as={Link} to={to} className="card tile" style={{ "--i": i }}>
-                <span className="tile-title">{name}</span>
-                <span className="tile-sub muted">{sub}</span>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* ---------- Games ---------- */}
+      {/* ==================== TABBED LEGAL ARCADE (GAMES) ==================== */}
       <section id="games" className="block" aria-labelledby="games-title">
         <Reveal className="block-head">
           <div>
-            <p className="pill"><span className="dot" aria-hidden="true" />games</p>
-            <h2 id="games-title" className="block-title">Learn the law in <em>short bursts</em>.</h2>
+            <h2 id="games-title" className="block-title">Learn the law in short bursts.</h2>
           </div>
-          <p className="block-lede">Three quick games. Sign in to keep a daily streak and get on the leaderboard.</p>
+          <p className="block-lede">Three quick interactive games. Sign in to keep a daily streak and get on the leaderboard.</p>
         </Reveal>
-        <div className="games">
-          <TriviaGame />
-          <LatinMatchGame />
-          <VerdictGame />
-        </div>
+        <LegalArcade />
       </section>
+
+      <QuickToolModal kind={quickModal} onClose={() => setQuickModal(null)} />
     </main>
   );
 }
