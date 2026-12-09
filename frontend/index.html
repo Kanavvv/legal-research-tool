@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0B1428" />
+    <meta name="theme-color" content="#FAFAFA" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href="https://asknyaya.in/" />
@@ -22,15 +22,23 @@
     <meta name="description" content="Nyaya: ask a question about Indian law in plain English. Nyaya reads real Supreme Court and High Court judgments and central Acts, and cites every answer." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
       /* Text written into the page at build time, shown until the app loads */
-      body { margin: 0; background: #0B1428; color: #F4EDE0; }
-      .prerender { max-width: 760px; margin: 0 auto; padding: 96px 20px 48px; font: 17px/1.6 "Geist", system-ui, sans-serif; }
-      .prerender a { color: #FF9A8C; }
-      .prerender h1 { font-size: 34px; line-height: 1.2; font-weight: 500; }
+      body { margin: 0; background: #FAFAFA; color: #0B1120; }
+      html[data-theme="dark"], html[data-theme="dark"] body { background: #090B10; color: #F8FAFC; }
+      .prerender { max-width: 760px; margin: 0 auto; padding: 96px 20px 48px; font: 17px/1.6 "Inter", "Noto Sans Devanagari", system-ui, sans-serif; }
+      .prerender a { color: #1E3A8A; }
+      .prerender h1 { font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em; }
     </style>
     <title>Nyaya: Indian law, answered with receipts</title>
+    <script>
+      try {
+        if (localStorage.getItem("nyaya-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

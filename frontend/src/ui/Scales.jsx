@@ -13,17 +13,15 @@ export default function Scales({ status = "ready", size = 120 }) {
     >
       <defs>
         <radialGradient id="scales-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#FF6B5B" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#FF6B5B" stopOpacity="0" />
+          <stop offset="0%" stopColor="#1E3A8A" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#1E3A8A" stopOpacity="0" />
         </radialGradient>
       </defs>
       <circle className="scales-glow" cx="60" cy="30" r="26" fill="url(#scales-glow)" />
-      {/* pillar and base */}
       <path d="M60 30 V100" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       <path d="M40 104 H80" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M48 100 H72" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+      <path d="M48 100 H72" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" opacity="0.55" />
       <circle cx="60" cy="27" r="3.4" className="scales-pivot" />
-      {/* the beam and pans swing together around the pivot */}
       <g className="scales-beam">
         <path d="M22 32 H98" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <g className="scales-pan scales-pan--l">

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import DoorScene from "../ui/DoorScene";
 import Reveal from "../ui/Reveal";
 import { Mark } from "../ui/Nav";
 import { prefersReducedMotion } from "../ui/motion";
@@ -26,7 +25,6 @@ export default function Footer() {
       return;
     }
     setHint("");
-    // Bots fill the hidden field or submit within a second; pretend it worked
     if (trap || Date.now() - shownAt.current < 1500) { setStatus("done"); return; }
     setStatus("loading");
     try {
@@ -47,7 +45,9 @@ export default function Footer() {
   function askNow() {
     const go = () => {
       window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-      setTimeout(() => document.getElementById("home-question")?.focus({ preventScroll: true }), 500);
+      setTimeout(() => {
+        (document.getElementById("home-question") || document.getElementById("situation-text"))?.focus({ preventScroll: true });
+      }, 500);
     };
     if (location.pathname !== "/") {
       navigate("/");
@@ -58,8 +58,6 @@ export default function Footer() {
   return (
     <footer className="foot">
       <section className="door" aria-labelledby="door-title">
-        <DoorScene />
-        <div className="door-scrim" aria-hidden="true" />
         <Reveal className="door-copy">
           <h2 id="door-title" className="door-title">Ask the question you've been <em>putting off</em>.</h2>
           <p className="door-lede">The notice, the clause, the case your professor keeps citing. Start with the question; the judgments come with it.</p>
@@ -75,8 +73,8 @@ export default function Footer() {
       <div className="foot-panels">
         <Reveal className="card foot-brand">
           <Link to="/" className="brand" aria-label="Nyaya, home"><Mark /><span>Nyaya</span></Link>
-          <p>Indian law, read for you and cited back to the page. Free to use.</p>
-          <p className="mono muted">not legal advice / check the source</p>
+          <p>Indian law, read for you and cited back to the page. Free to use. Coverage is partial (Supreme Court, selected High Courts, selected central Acts).</p>
+          <p className="mono muted">not legal advice · free legal aid: <a href="tel:15100" className="text-link">15100 (NALSA)</a></p>
         </Reveal>
 
         <Reveal className="foot-news" style={{ "--i": 1 }}>

@@ -7,6 +7,7 @@ import { prefersReducedMotion } from "./ui/motion";
 import Home from "./pages/Home";
 import "./App.css";
 import "./world.css";
+import "./pop.css";
 
 // Everything off the surface loads on demand
 const ArgumentBuilder = lazy(() => import("./pages/ArgumentBuilder"));

@@ -1,4 +1,5 @@
-html, body { background: #050605; }
+html, body { background: #FAFAFA; }
+html[data-theme="dark"], html[data-theme="dark"] body { background: #090B10; }
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
