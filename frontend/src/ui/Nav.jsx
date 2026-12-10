@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useId } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { flushSync } from "react-dom";
+import { useCalm, setCalmPref } from "../atlas/useCalm";
 import { useAuth } from "../AuthContext";
 import { PRO_ON, WHATSAPP_URL } from "../config";
 import CommandPalette from "./CommandPalette";
@@ -46,15 +48,18 @@ const MEGA_GROUPS = [
   },
 ];
 
-export function Mark({ size = 32 }) {
+// Nyaya mark: the Statute N. Five bars of statute text cut into an N; the last bar is teal
+// (the cited line). Source: design/r6/logo/final/nyaya-mark.svg
+export function Mark({ size = 34 }) {
+  const id = useId().replace(/:/g, "");
   return (
-    <span className="mark-badge" style={{ width: size, height: size }} aria-hidden="true">
-      <svg width={Math.round(size * 0.66)} height={Math.round(size * 0.66)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 4v15M7.5 20h9M5 7.5h14" />
-        <path d="M5 7.5 2.6 13a2.5 2.5 0 0 0 4.8 0zM19 7.5 16.6 13a2.5 2.5 0 0 0 4.8 0z" fill="currentColor" fillOpacity=".25" />
-        <circle cx="12" cy="4" r="1.2" fill="#FF8A7C" stroke="none" />
-      </svg>
-    </span>
+    <svg className="nyaya-mark" width={size} height={size} viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+      <defs><clipPath id={`nk${id}`}><path d="M104 408V104H204L308 258.98V104H408V408H308L204 253.02V408Z" /></clipPath></defs>
+      <g clipPath={`url(#nk${id})`}>
+        {[104, 169, 234, 299].map((y) => <rect key={y} x="0" y={y} width="512" height="44" className="nyaya-mark-bar" />)}
+        <rect x="0" y="364" width="512" height="44" className="nyaya-mark-bar nyaya-mark-bar--cited" />
+      </g>
+    </svg>
   );
 }
 
@@ -76,11 +81,27 @@ export default function Nav() {
   });
   const megaRef = useRef(null);
 
-  function toggleTheme() {
+  const calm = useCalm();
+
+  function toggleTheme(e) {
     const next = !dark;
-    setDark(next);
-    document.documentElement.dataset.theme = next ? "dark" : "light";
-    try { localStorage.setItem("nyaya-theme", next ? "dark" : "light"); } catch { /* storage off */ }
+    const apply = () => {
+      setDark(next);
+      document.documentElement.dataset.theme = next ? "dark" : "light";
+      try { localStorage.setItem("nyaya-theme", next ? "dark" : "light"); } catch { /* storage off */ }
+    };
+    // A circular wipe from the toggle (View Transitions), skipped in Calm mode.
+    if (!document.startViewTransition || calm) { apply(); return; }
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const vt = document.startViewTransition(() => flushSync(apply));
+    vt.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+        { duration: 600, easing: "cubic-bezier(.65,0,.35,1)", pseudoElement: "::view-transition-new(root)" },
+      );
+    }).catch(() => {});
   }
 
   useEffect(() => {
@@ -211,6 +232,19 @@ export default function Nav() {
                 </svg>
                 <span className="cmd-trigger-label">Search tools…</span>
                 <span className="kbd" aria-hidden="true">⌘K</span>
+              </button>
+
+              <button
+                type="button"
+                className="calm-toggle"
+                role="switch"
+                aria-checked={calm}
+                aria-label="Calm mode"
+                onClick={() => setCalmPref(!calm)}
+                title="Calm mode: no motion or 3D"
+              >
+                <span className="calm-sw" aria-hidden="true" />
+                <span className="calm-label">Calm</span>
               </button>
 
               <button

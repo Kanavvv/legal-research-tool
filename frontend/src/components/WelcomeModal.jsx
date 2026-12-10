@@ -111,11 +111,9 @@ export default function WelcomeModal() {
         <button type="button" className="welcome-close" onClick={dismiss} aria-label="Close">
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
         </button>
-        <div className="welcome-gauge" aria-hidden="true"><span>000.0</span>m</div>
-        <h2 id="welcome-title" className="welcome-headline">Keep a log of every dive.</h2>
+        <h2 id="welcome-title" className="welcome-headline">Keep your case file.</h2>
         <p id="welcome-desc" className="welcome-body">
-          Sign in to save your questions and the cases you pin, synced across your devices,
-          and to put your Reef scores on the leaderboard.
+          Sign in to save your questions and the judgments you pin, synced across your devices.
         </p>
 
         <button
