@@ -6,9 +6,7 @@ import { authFetch } from "../authFetch";
 import { useAuth } from "../AuthContext";
 import OnThisDay from "../components/OnThisDay";
 import Reveal from "../ui/Reveal";
-import SampleReceipt from "../ui/SampleReceipt";
 import { SituationIndex, ToolIndex } from "../ui/HomeIndex";
-import LiveRibbon from "../ui/LiveRibbon";
 import LegalArcade from "../ui/LegalArcade";
 import QuickToolModal from "../ui/QuickToolModal";
 import { playSonar } from "../sound";
@@ -19,12 +17,18 @@ import SaveToFolder from "../ui/SaveToFolder";
 import MicButton from "../ui/MicButton";
 import SpeakButton from "../ui/SpeakButton";
 import ShareTools from "../ui/ShareTools";
-import SituationBox from "../ui/SituationBox";
 import { trackEvent } from "../ui/track";
 import { PRO_ON, WHATSAPP_URL, WA_DAILY } from "../config";
 import { oldLawRefs } from "../codeMap";
 import { sectionPath } from "../lawCodes";
 import { courtWeight } from "../ui/courtWeight";
+import "../atlas/atlas.css";
+import { useCalm } from "../atlas/useCalm";
+import SpotlightHero from "../r7/SpotlightHero";
+import ZoomLife from "../r7/ZoomLife";
+import NyayaCity from "../r7/NyayaCity";
+import { playFlood } from "../r7/flood";
+import "../r7/r7.css";
 
 const QUESTION_POOL = [
   "What did the court decide about specific performance of a contract?",
@@ -41,15 +45,29 @@ const QUESTION_POOL = [
   "What remedies are available for deficiency in service under consumer law?",
 ];
 
+const HERO_CHIPS = [
+  { label: "Landlord locked me out", q: "My landlord changed the locks and won't let me back into my rented flat. What can I do?" },
+  { label: "Police won’t file my FIR", q: "The police are refusing to register my FIR. What can I do?" },
+  { label: "A cheque I got bounced", q: "A cheque someone gave me has bounced. What are my options and deadlines?" },
+  { label: "Salary not paid", q: "My employer has not paid my salary for two months. What can I do?" },
+  { label: "मेरी ज़मीन पर कब्ज़ा", q: "किसी ने मेरी ज़मीन पर कब्ज़ा कर लिया है। मैं क्या कर सकता हूँ?", hi: true },
+];
+
+
 const HISTORY_KEY = "nyaya-search-history";
-const MODE_KEY = "nyaya-home-mode";
 
-function readMode() {
-  try {
-    return localStorage.getItem(MODE_KEY) === "ask" ? "ask" : "story";
-  } catch { return "story"; }
+// Split the first sentence (with any citations right after it) from the rest of the answer.
+function splitLead(text, complete) {
+  if (!text) return ["", ""];
+  const m = text.match(/^[\s\S]{12,320}?[.!?](?:\s*\[Source \d+\])*(?=\s|$)/);
+  if (m && (complete || text.length > m[0].length)) {
+    const lead = m[0].trim();
+    if (!/^[#*\-\d]/.test(lead) && !lead.includes("\n")) return [lead, text.slice(m[0].length).replace(/^\s+/, "")];
+  }
+  // No plain opening sentence (a heading or list first): show it all as the body.
+  if (complete || text.length > 320 || text.includes("\n")) return ["", text];
+  return ["", ""];
 }
-
 function relevance(sources) {
   const scores = sources.map((s) => (typeof s.score === "number" ? s.score : null));
   if (scores.some((v) => v === null)) {
@@ -72,21 +90,20 @@ export default function Home() {
   const location = useLocation();
   const { user } = useAuth();
 
-  const [mode, setModeState] = useState(readMode); // story | ask
   const [quickModal, setQuickModal] = useState(null);
   const [citePreview, setCitePreview] = useState(null);
 
   const [question, setQuestion] = useState("");
   const [asked, setAsked] = useState("");
   const [phase, setPhase] = useState("idle");
-  const [step, setStep] = useState(0);
-  const [timings, setTimings] = useState({});
+  const [, setStep] = useState(0);
+  const [, setTimings] = useState({});
   const [answer, setAnswer] = useState("");
   const [sources, setSources] = useState([]);
   const [error, setError] = useState("");
   const [highlight, setHighlight] = useState(null);
 
-  const [history, setHistory] = useState(readHistory);
+  const [, setHistory] = useState(readHistory);
   const [favorited, setFavorited] = useState({});
   const [relatedOpen, setRelatedOpen] = useState({});
   const [relatedData, setRelatedData] = useState({});
@@ -97,7 +114,6 @@ export default function Home() {
   const [reasonSent, setReasonSent] = useState(false);
   const [emergency, setEmergency] = useState([]);
 
-  const [showSettings, setShowSettings] = useState(false);
   const [filterYear, setFilterYear] = useState("");
   const [filterCourt, setFilterCourt] = useState("");
   const [filterDocType, setFilterDocType] = useState("");
@@ -111,6 +127,9 @@ export default function Home() {
   const [upgradeHint, setUpgradeHint] = useState(false);
 
   const timers = useRef([]);
+  const askRef = useRef(null);
+  const calm = useCalm();
+  const flooding = useRef(false);
   const resultRef = useRef(null);
 
   const busy = phase === "running" || phase === "writing";
@@ -173,6 +192,19 @@ export default function Home() {
     setTimings({});
     setStep(0);
     pulseCurrents(1);
+    if (!opts.followUp) {
+      flooding.current = !calm;
+      playFlood({
+        from: opts.from || document.activeElement || askRef.current,
+        question: q,
+        calm,
+        onCovered: (played) => {
+          flooding.current = false;
+          const el = resultRef.current;
+          if (played && el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
+        },
+      });
+    }
 
     timers.current.forEach(clearTimeout);
     timers.current = [
@@ -181,7 +213,8 @@ export default function Home() {
     ];
 
     try {
-      const res = await apiFetch(`${API_URL}/ask`, {
+      const demo = import.meta.env.DEV && new URLSearchParams(location.search).has("demo");
+      const res = demo ? (await import("../atlas/demoStream")).demoAskResponse() : await apiFetch(`${API_URL}/ask`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -238,7 +271,7 @@ export default function Home() {
           setSources(unique);
           setTimings({ 3: performance.now() - t0 });
           setStep(4);
-          requestAnimationFrame(() => smoothScrollTo(resultRef.current));
+          if (!flooding.current && (calm || opts.followUp)) requestAnimationFrame(() => smoothScrollTo(resultRef.current));
         } else if (msg.type === "delta") {
           if (!wrote) {
             wrote = true;
@@ -282,18 +315,7 @@ export default function Home() {
     if (q.length < 8) { setAskHint("Add a little more detail so Nyaya knows what to look for."); return; }
     if (q.length > 600) { setAskHint("Keep it under 600 characters. Ask the core question; you can follow up after."); return; }
     setAskHint("");
-    runSearch(q);
-  }
-
-  function setMode(m) {
-    setModeState(m);
-    try { localStorage.setItem(MODE_KEY, m); } catch { /* storage off */ }
-  }
-
-  function askFromStory(q) {
-    setMode("ask");
-    setQuestion(q);
-    runSearch(q);
+    runSearch(q, { from: document.querySelector(".atlas-go") });
   }
 
   function surprise() {
@@ -434,6 +456,31 @@ export default function Home() {
 
   const previewSource = citePreview ? sources[citePreview - 1] : null;
 
+  // The first sentence becomes the headline; it appears whole once it is complete.
+  const [lead, rest] = splitLead(answer, phase === "done");
+  const cited = new Set([...answer.matchAll(/\[Source (\d+)\]/g)].map((m) => Number(m[1])));
+  const unused = sources.map((s, i) => ({ s, i })).filter(({ i }) => !cited.has(i + 1));
+  const renderCites = (text) => text.replace(/\*\*/g, "").split(/(\[Source \d+\])/).map((part, k) => {
+    const m = part.match(/^\[Source (\d+)\]$/);
+    if (!m) return part;
+    const n = Number(m[1]);
+    return (
+      <button key={k} type="button" className={highlight === n ? "cite-chip cite-chip--lit" : "cite-chip"}
+        aria-label={`Source ${n}: ${sources[n - 1]?.title || ""}`} onClick={() => openCitePreview(n)}
+        onMouseEnter={() => setHighlight(n)} onMouseLeave={() => setHighlight(null)}
+        onFocus={() => setHighlight(n)} onBlur={() => setHighlight(null)}>{n}</button>
+    );
+  });
+
+  // The answer's first sentence rises in word by word (CSS, once, on mount).
+  const renderLead = (text) => {
+    let w = 0;
+    return renderCites(text).flatMap((part, k) => (typeof part !== "string" ? part : part.split(/(\s+)/).map((t, j) => (
+      !t || /^\s+$/.test(t) ? t : <span key={`w${k}-${j}`} className="r7-kw"><span style={{ "--i": w++ }}>{t}</span></span>
+    ))));
+  };
+  const citeOk = phase === "done" && check && check.cited.length > 0 && !check.invalid.length && !check.unverified.length;
+
   const markdownComponents = {
     a({ href, children }) {
       if (href && href.startsWith("#src-")) {
@@ -441,11 +488,16 @@ export default function Home() {
         return (
           <button
             type="button"
-            className="cite-chip"
+            className={highlight === n ? "cite-chip cite-chip--lit" : "cite-chip"}
             aria-expanded={citePreview === n}
+            aria-label={`Source ${n}: ${sources[n - 1]?.title || String(children)}`}
             onClick={() => openCitePreview(n)}
+            onMouseEnter={() => setHighlight(n)}
+            onMouseLeave={() => setHighlight(null)}
+            onFocus={() => setHighlight(n)}
+            onBlur={() => setHighlight(null)}
           >
-            {children}
+            {n}
           </button>
         );
       }
@@ -453,148 +505,176 @@ export default function Home() {
     },
   };
 
+  const renderSource = (s, i) => (
+    <li
+      key={s.case_id}
+      id={`src-${i + 1}`}
+      className={highlight === i + 1 ? "source source--lit" : "source"}
+      onMouseEnter={() => setHighlight(i + 1)}
+      onMouseLeave={() => setHighlight(null)}
+      onFocus={() => setHighlight(i + 1)}
+      onBlur={() => setHighlight(null)}
+      style={{ "--i": i, "--rel": widths[i] }}
+    >
+      <div className="source-top">
+        <span className="source-n mono">{String(i + 1).padStart(2, "0")}</span>
+        <span className="mono muted">
+          {[s.doc_type === "statute" ? "Act" : s.court, s.year].filter(Boolean).join(" · ")}
+        </span>
+      </div>
+      {courtWeight(s) && (
+        <p className={`court-weight court-weight--${courtWeight(s).level}`} title={courtWeight(s).long}>
+          {courtWeight(s).short}
+        </p>
+      )}
+      {(s.cited_by_count > 0 || s.overruled_hint) && (
+        <p className="source-graph mono">
+          {s.cited_by_count > 0 && <span>cited by {s.cited_by_count} later {s.cited_by_count === 1 ? "judgment" : "judgments"}</span>}
+          {s.overruled_hint && <span className="source-warn">check: later called overruled</span>}
+        </p>
+      )}
+      <span className="r7-exhibit">Exhibit {i + 1} · {s.doc_type === "statute" ? "Act" : "Judgment"}</span>
+      <h3 className="source-title">
+        {s.source_url && s.source_url !== "nan" ? (
+          <a href={s.source_url} target="_blank" rel="noreferrer">{s.title}</a>
+        ) : s.title}
+      </h3>
+      <p className="source-cite mono">{s.citation}</p>
+      <div className="meter" aria-hidden="true"><span /></div>
+      <div className="source-actions">
+        <button type="button" onClick={() => copyCitation(s, i)}>{citationCopied === i ? "Copied" : "Copy citation"}</button>
+        <button type="button" aria-expanded={!!relatedOpen[s.case_id]} onClick={() => toggleRelated(s.case_id)}>Precedents</button>
+        <button type="button" aria-pressed={!!favorited[s.case_id]} onClick={() => toggleFavorite(s)}>
+          {favorited[s.case_id] ? "Saved" : "Save"}
+        </button>
+      </div>
+      {relatedOpen[s.case_id] && (
+        <div className="related">
+          {relatedData[s.case_id] === "loading" ? (
+            <p className="muted">Tracing citations…</p>
+          ) : !relatedData[s.case_id] || (relatedData[s.case_id].cites_count === 0 && relatedData[s.case_id].cited_by_count === 0) ? (
+            <p className="muted">No citations to or from this one in the index yet.</p>
+          ) : (
+            <>
+              {relatedData[s.case_id].overruled_mentions?.length > 0 && (
+                <div className="related-warn">
+                  <p>Later judgments describe this as overruled near where they cite it. Read them before relying on it:</p>
+                  {relatedData[s.case_id].overruled_mentions.slice(0, 3).map((r) => (
+                    <p key={r.case_id} className="related-item"><span>{r.title}</span><span className="mono muted">{r.citation}</span></p>
+                  ))}
+                </div>
+              )}
+              {relatedData[s.case_id].cited_by_count > 0 && (
+                <>
+                  <p className="related-head mono">cited by {relatedData[s.case_id].cited_by_count} · newest first</p>
+                  {relatedData[s.case_id].cited_by.slice(0, 5).map((r) => (
+                    <p key={r.case_id} className="related-item"><span>{r.title}</span><span className="mono muted">{r.citation}</span></p>
+                  ))}
+                </>
+              )}
+              {relatedData[s.case_id].cites_count > 0 && (
+                <>
+                  <p className="related-head mono">relies on {relatedData[s.case_id].cites_count}</p>
+                  {relatedData[s.case_id].cites.slice(0, 5).map((r) => (
+                    <p key={r.case_id} className="related-item"><span>{r.title}</span><span className="mono muted">{r.citation}</span></p>
+                  ))}
+                </>
+              )}
+            </>
+          )}
+        </div>
+      )}
+    </li>
+  );
+
   return (
     <main id="main" className="home">
-      {/* ==================== UNIFIED ARCHITECTURAL OPENING HERO ==================== */}
-      <section className="hero-unified" aria-labelledby="hero-title">
-        <div className="hero-unified-inner">
-          <div className="hx-main">
-          <h1 id="hero-title" className="hero-unified-title">
-            <span className="line"><span style={{ "--d": 1 }}>Ask Indian law.</span></span>
-            <span className="line"><span style={{ "--d": 2 }}>Get the <em>receipts.</em></span></span>
-          </h1>
+      {/* ==================== HERO: the dark records room, lit by the visitor ==================== */}
+      <SpotlightHero onScrollCue={() => smoothScrollTo(document.getElementById("chapter-zoom"))}>
+          <form className="atlas-ask" onSubmit={handleSubmit} role="search">
+            <label className="atlas-ask-label" htmlFor="home-question">
+              <b>Type what happened</b> <span>— in your own words, in any of 8 languages</span>
+            </label>
+            <div className="atlas-ask-box">
+              <textarea
+                id="home-question"
+                ref={askRef}
+                rows={1}
+                value={question}
+                onChange={(e) => { setQuestion(e.target.value); if (askHint) setAskHint(""); }}
+                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSubmit(e); } }}
+                aria-invalid={askHint ? true : undefined}
+                aria-describedby={askHint ? "ask-hint" : undefined}
+                maxLength={600}
+                placeholder="My landlord changed the locks while I was at work"
+                autoComplete="off"
+              />
+              <MicButton onText={(t) => { setQuestion(t); if (askHint) setAskHint(""); }} />
+              <button type="submit" className="atlas-go" disabled={busy}>
+                {busy ? "Finding…" : "Find the law"}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+              </button>
+            </div>
+            {askHint && <p id="ask-hint" className="ask-hint" role="alert">{askHint}</p>}
 
-          <p className="hero-unified-lede enter" style={{ "--d": 3 }}>
-            Plain answers in 8 languages, with the source behind each one.
-          </p>
-
-          {/* Sleek Single Unified Ask Console */}
-          <div className="hero-console enter" style={{ "--d": 4 }}>
-            <div className="hero-console-tabs" role="group" aria-label="How do you want to start?">
-              <button type="button" aria-pressed={mode === "story"} onClick={() => setMode("story")}>Something happened</button>
-              <button type="button" aria-pressed={mode === "ask"} onClick={() => setMode("ask")}>Ask a question</button>
+            <div className="atlas-chips" aria-label="Examples">
+              {HERO_CHIPS.map((c) => (
+                <button key={c.label} type="button" className={c.hi ? "atlas-chip atlas-chip--hi" : "atlas-chip"} lang={c.hi ? "hi" : undefined}
+                  onClick={() => { setQuestion(c.q); runSearch(c.q); }} disabled={busy}>
+                  {c.label}
+                </button>
+              ))}
             </div>
 
-            {mode === "story" && (
-              <div className="hero-console-panel">
-                <SituationBox onAsk={askFromStory} />
-                <div className="hero-console-foot">
-                  <LangToggle />
-                  <button type="button" className="hero-console-link" onClick={() => setQuickModal("ipc")}>IPC ↔ BNS lookup</button>
+            <details className="atlas-more">
+              <summary>Answer options{settingsCount > 0 ? ` · ${settingsCount} filter${settingsCount > 1 ? "s" : ""}` : ""}</summary>
+              <div className="atlas-more-body">
+                <div className="segmented" role="group" aria-label="Answer style">
+                  <button type="button" aria-pressed={readingLevel === "standard"} onClick={() => setReadingLevel("standard")}>Standard</button>
+                  <button type="button" aria-pressed={readingLevel === "simple"} onClick={() => setReadingLevel("simple")}>Explain simply</button>
+                </div>
+                <LangToggle />
+                <button type="button" className="hero-console-link" onClick={surprise} disabled={busy}>Surprise me</button>
+                <div id="ask-settings" className="settings">
+                  <div className="field">
+                    <label htmlFor="filter-year">Year</label>
+                    <input id="filter-year" type="number" inputMode="numeric" placeholder="Any" value={filterYear} onChange={(e) => setFilterYear(e.target.value)} />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="filter-court">Court</label>
+                    <select id="filter-court" value={filterCourt} onChange={(e) => setFilterCourt(e.target.value)}>
+                      <option value="">All courts</option>
+                      <option value="Supreme Court of India">Supreme Court of India</option>
+                      <option value="Bombay High Court">Bombay High Court</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="filter-doctype">Search in</label>
+                    <select id="filter-doctype" value={filterDocType} onChange={(e) => setFilterDocType(e.target.value)}>
+                      <option value="">Judgments and Acts</option>
+                      <option value="judgment">Judgments only</option>
+                      <option value="statute">Acts only</option>
+                    </select>
+                  </div>
                 </div>
               </div>
-            )}
-
-            {mode === "ask" && (
-              <form className="hero-console-panel ask" onSubmit={handleSubmit} role="search">
-                <label className="sr-only" htmlFor="home-question">Your legal question</label>
-                <div className="ask-row">
-                  <input
-                    id="home-question"
-                    type="text"
-                    value={question}
-                    onChange={(e) => { setQuestion(e.target.value); if (askHint) setAskHint(""); }}
-                    aria-invalid={askHint ? true : undefined}
-                    aria-describedby={askHint ? "ask-hint" : undefined}
-                    maxLength={600}
-                    placeholder="Can a landlord evict a tenant without notice?"
-                    autoComplete="off"
-                  />
-                  <MicButton onText={(t) => { setQuestion(t); if (askHint) setAskHint(""); }} />
-                  <button type="submit" className="btn btn--lime" disabled={busy}>
-                    {busy ? "Searching…" : "Ask"}
-                    <span className="btn-arrow" aria-hidden="true">
-                      <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    </span>
-                  </button>
-                </div>
-
-                {askHint && <p id="ask-hint" className="ask-hint" role="alert">{askHint}</p>}
-
-                <div className="hero-console-foot">
-                  <div className="ask-tools">
-                    <div className="segmented" role="group" aria-label="Answer style">
-                      <button type="button" aria-pressed={readingLevel === "standard"} onClick={() => setReadingLevel("standard")}>Standard</button>
-                      <button type="button" aria-pressed={readingLevel === "simple"} onClick={() => setReadingLevel("simple")}>Explain simply</button>
-                    </div>
-                    <LangToggle />
-                    <button type="button" className="hero-console-link" aria-expanded={showSettings} aria-controls="ask-settings" onClick={() => setShowSettings((s) => !s)}>
-                      Filters{settingsCount > 0 ? ` · ${settingsCount}` : ""}
-                    </button>
-                    <button type="button" className="hero-console-link" onClick={surprise} disabled={busy}>Surprise me</button>
-                  </div>
-                </div>
-
-                {showSettings && (
-                  <div id="ask-settings" className="settings">
-                    <div className="field">
-                      <label htmlFor="filter-year">Year</label>
-                      <input id="filter-year" type="number" inputMode="numeric" placeholder="Any" value={filterYear} onChange={(e) => setFilterYear(e.target.value)} />
-                    </div>
-                    <div className="field">
-                      <label htmlFor="filter-court">Court</label>
-                      <select id="filter-court" value={filterCourt} onChange={(e) => setFilterCourt(e.target.value)}>
-                        <option value="">All courts</option>
-                        <option value="Supreme Court of India">Supreme Court of India</option>
-                        <option value="Bombay High Court">Bombay High Court</option>
-                        <option value="Delhi High Court">Delhi High Court</option>
-                        <option value="Madras High Court">Madras High Court</option>
-                        <option value="Karnataka High Court">Karnataka High Court</option>
-                        <option value="Allahabad High Court">Allahabad High Court</option>
-                        <option value="Calcutta High Court">Calcutta High Court</option>
-                      </select>
-                    </div>
-                    <div className="field">
-                      <label htmlFor="filter-doctype">Search in</label>
-                      <select id="filter-doctype" value={filterDocType} onChange={(e) => setFilterDocType(e.target.value)}>
-                        <option value="">Judgments and Acts</option>
-                        <option value="judgment">Judgments only</option>
-                        <option value="statute">Acts only</option>
-                      </select>
-                    </div>
-                  </div>
-                )}
-              </form>
-            )}
+            </details>
+          </form>
+          <div className="r7-hero-meta">
+            <span>Research help, not legal advice. Free, no sign-up, 8 Indian languages. <button type="button" onClick={() => setQuickModal("aid")}>Free legal aid: <b>15100</b></button></span>
+            <span className="r7-links">
+              <Link to="/notice">Got a notice?</Link>
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">Ask on WhatsApp</a>
+              <a href={WA_DAILY} target="_blank" rel="noreferrer" onClick={() => trackEvent("wa_daily_join")}>Get 1 law a day</a>
+            </span>
           </div>
-
-          <div className="hx-actions enter" style={{ "--d": 5 }}>
-            <Link to="/notice" className="hx-btn hx-btn--ink">Got a notice? <span aria-hidden="true">→</span></Link>
-            <button type="button" className="hx-btn hx-btn--teal" onClick={() => setQuickModal("aid")}>
-              Free lawyer · 15100
-            </button>
-            <a className="hx-btn" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
-              Ask on WhatsApp
-            </a>
-          </div>
-          <p className="hx-fine enter" style={{ "--d": 5 }}>
-            Supreme Court · selected High Courts · central Acts. Information, not legal advice.{" "}
-            <a href={WA_DAILY} target="_blank" rel="noreferrer" onClick={() => trackEvent("wa_daily_join")}>Get 1 law a day</a>
-          </p>
-          </div>
-
-          <SampleReceipt />
-        </div>
-
-        {/* Live 5-stage pipeline: a resting demo until a search runs, then the real stages */}
-        {(phase !== "idle" || history.length > 0) && (
-          <div className="hero-open-ribbon">
-            <LiveRibbon
-              step={step}
-              status={pipeStatus}
-              question={asked}
-              timings={timings}
-              log={history}
-              onReplay={(q) => { setMode("ask"); runSearch(q); }}
-            />
-          </div>
-        )}
-
-      </section>
+      </SpotlightHero>
 
       {/* ==================== STREAMED RESULT ==================== */}
-      <section ref={resultRef} className={phase === "idle" ? "result result--empty" : "result"} aria-live="polite" aria-busy={busy}>
+      <section ref={resultRef} className={phase === "idle" ? "result result--empty" : "result"} aria-busy={busy}>
+        <p className="sr-only" role="status">
+          {busy ? "Searching the law…" : phase === "done" ? `Answer ready, ${cited.size || sources.length} sources cited.` : phase === "error" ? "The search did not finish." : ""}
+        </p>
         {phase !== "idle" && (
           <>
             <header className="result-head">
@@ -610,8 +690,19 @@ export default function Home() {
                   ))}
                 </ol>
               )}
-              <p className="mono muted">{thread.length ? "and then you asked" : "you asked"}</p>
-              <h2 className="result-q">{asked}</h2>
+              <p className="ax-asked"><span>{thread.length ? "And then you asked" : "You asked"}</span> <q className="r7-q">{asked}</q></p>
+              {phase !== "error" && (
+                <h2 className={lead && lead.length > 90 ? "ax-head ax-head--long" : "ax-head"} aria-live="off">
+                  {lead ? renderLead(lead) : <span className="ax-head-wait" aria-hidden="true"><span /><span /></span>}
+                  {!lead && <span className="sr-only">Finding the law that answers this</span>}
+                </h2>
+              )}
+              <p className="ax-meta">Answers cite the judgments and Acts they rely on.</p>
+              {citeOk && (
+                <div className="r7-cited" role="img" aria-label={`Cited: all ${check.cited.length} references point to the sources listed`}>
+                  <div>Every line<b>Cited</b>{sources.length} sources</div>
+                </div>
+              )}
             </header>
 
             {error && (
@@ -623,14 +714,7 @@ export default function Home() {
 
             {phase !== "error" && (
               <div className="result-grid">
-                <article className={`card answer paper${phase === "done" ? " paper--done" : ""}`}>
-                  {phase === "done" && answer && (
-                    <span className="stamp" aria-hidden="true">
-                      <span className="stamp-top mono">nyaya</span>
-                      <span className="stamp-main">Cited</span>
-                      <span className="stamp-bot mono">{sources.length} sources</span>
-                    </span>
-                  )}
+                <article className={`card answer ax-answer${phase === "done" ? " ax-answer--done" : ""}`}>
                   <div className="card-bar">
                     <span className="mono">answer</span>
                     <span className={`pipe-status pipe-status--${pipeStatus}`}><span className="dot" aria-hidden="true" />{phase === "done" ? "complete" : phase === "writing" ? "writing" : "searching"}</span>
@@ -652,14 +736,10 @@ export default function Home() {
                     <div className="skeleton" aria-hidden="true"><span /><span /><span /><span /></div>
                   )}
                   {answer && (
-                    <div className="prose">
-                      {phase === "writing" ? (
-                        <div className="answer-plain">{answer}<span className="caret" aria-hidden="true" /></div>
-                      ) : (
-                        <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
-                          {linkCitations(answer)}
-                        </ReactMarkdown>
-                      )}
+                    <div className={phase === "writing" ? "prose ax-prose ax-prose--writing" : "prose ax-prose"}>
+                      <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                        {linkCitations(rest)}
+                      </ReactMarkdown>
                     </div>
                   )}
 
@@ -777,92 +857,28 @@ export default function Home() {
                   )}
                 </article>
 
-                <aside className="card sources" aria-label="Sources">
-                  <div className="card-bar">
-                    <span className="mono">sources</span>
-                    <span className="mono muted">{sources.length ? `${sources.length} found` : "searching"}</span>
+                <aside className="card sources ax-sources" aria-label="Sources">
+                  <div className="r7-casefile">
+                    <svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M2 6a3 3 0 0 1 3-3h8l3 3h13a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3Z" fill="#38A8FF" /><path d="M2 11h30v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3Z" fill="#1E3A8A" /><rect x="6" y="14" width="12" height="3" rx="1.5" fill="#14B8A6" /></svg>
+                    <div>
+                      <h3>The case file</h3>
+                      <p>{sources.length ? `${sources.length} found · tap a number in the answer to see its exhibit` : "Searching Supreme Court judgments, Bombay High Court judgments and central Acts"}</p>
+                    </div>
                   </div>
                   {sources.length === 0 && (
                     <div className="skeleton skeleton--list" aria-hidden="true"><span /><span /><span /></div>
                   )}
                   <ol className="source-list">
-                    {sources.map((s, i) => (
-                      <li
-                        key={s.case_id}
-                        id={`src-${i + 1}`}
-                        className={highlight === i + 1 ? "source source--lit" : "source"}
-                        style={{ "--i": i, "--rel": widths[i] }}
-                      >
-                        <div className="source-top">
-                          <span className="source-n mono">{String(i + 1).padStart(2, "0")}</span>
-                          <span className="mono muted">
-                            {[s.doc_type === "statute" ? "Act" : s.court, s.year].filter(Boolean).join(" · ")}
-                          </span>
-                        </div>
-                        {courtWeight(s) && (
-                          <p className={`court-weight court-weight--${courtWeight(s).level}`} title={courtWeight(s).long}>
-                            {courtWeight(s).short}
-                          </p>
-                        )}
-                        {(s.cited_by_count > 0 || s.overruled_hint) && (
-                          <p className="source-graph mono">
-                            {s.cited_by_count > 0 && <span>cited by {s.cited_by_count} later {s.cited_by_count === 1 ? "judgment" : "judgments"}</span>}
-                            {s.overruled_hint && <span className="source-warn">check: later called overruled</span>}
-                          </p>
-                        )}
-                        <h3 className="source-title">
-                          {s.source_url && s.source_url !== "nan" ? (
-                            <a href={s.source_url} target="_blank" rel="noreferrer">{s.title}</a>
-                          ) : s.title}
-                        </h3>
-                        <p className="source-cite mono">{s.citation}</p>
-                        <div className="meter" aria-hidden="true"><span /></div>
-                        <div className="source-actions">
-                          <button type="button" onClick={() => copyCitation(s, i)}>{citationCopied === i ? "Copied" : "Copy citation"}</button>
-                          <button type="button" aria-expanded={!!relatedOpen[s.case_id]} onClick={() => toggleRelated(s.case_id)}>Precedents</button>
-                          <button type="button" aria-pressed={!!favorited[s.case_id]} onClick={() => toggleFavorite(s)}>
-                            {favorited[s.case_id] ? "Saved" : "Save"}
-                          </button>
-                        </div>
-                        {relatedOpen[s.case_id] && (
-                          <div className="related">
-                            {relatedData[s.case_id] === "loading" ? (
-                              <p className="muted">Tracing citations…</p>
-                            ) : !relatedData[s.case_id] || (relatedData[s.case_id].cites_count === 0 && relatedData[s.case_id].cited_by_count === 0) ? (
-                              <p className="muted">No citations to or from this one in the index yet.</p>
-                            ) : (
-                              <>
-                                {relatedData[s.case_id].overruled_mentions?.length > 0 && (
-                                  <div className="related-warn">
-                                    <p>Later judgments describe this as overruled near where they cite it. Read them before relying on it:</p>
-                                    {relatedData[s.case_id].overruled_mentions.slice(0, 3).map((r) => (
-                                      <p key={r.case_id} className="related-item"><span>{r.title}</span><span className="mono muted">{r.citation}</span></p>
-                                    ))}
-                                  </div>
-                                )}
-                                {relatedData[s.case_id].cited_by_count > 0 && (
-                                  <>
-                                    <p className="related-head mono">cited by {relatedData[s.case_id].cited_by_count} · newest first</p>
-                                    {relatedData[s.case_id].cited_by.slice(0, 5).map((r) => (
-                                      <p key={r.case_id} className="related-item"><span>{r.title}</span><span className="mono muted">{r.citation}</span></p>
-                                    ))}
-                                  </>
-                                )}
-                                {relatedData[s.case_id].cites_count > 0 && (
-                                  <>
-                                    <p className="related-head mono">relies on {relatedData[s.case_id].cites_count}</p>
-                                    {relatedData[s.case_id].cites.slice(0, 5).map((r) => (
-                                      <p key={r.case_id} className="related-item"><span>{r.title}</span><span className="mono muted">{r.citation}</span></p>
-                                    ))}
-                                  </>
-                                )}
-                              </>
-                            )}
-                          </div>
-                        )}
-                      </li>
-                    ))}
+                    {sources.map((s, i) => (phase === "done" && answer && !cited.has(i + 1) ? null : renderSource(s, i)))}
                   </ol>
+                  {phase === "done" && answer && unused.length > 0 && (
+                    <details className="ax-unused">
+                      <summary>
+                        <b>Checked, not used:</b> {unused.map(({ s }) => s.title).join("; ")}. They do not change this answer.
+                      </summary>
+                      <ol className="source-list">{unused.map(({ s, i }) => renderSource(s, i))}</ol>
+                    </details>
+                  )}
                 </aside>
               </div>
             )}
@@ -873,11 +889,16 @@ export default function Home() {
         )}
       </section>
 
+      <section id="chapter-zoom" aria-label="How the law reaches you">
+        <ZoomLife onAsk={(q) => { setQuestion(q); runSearch(q); }} />
+      </section>
+
+      <NyayaCity onAsk={(q) => { setQuestion(q); runSearch(q); }} />
+
       <SituationIndex
         onPick={(q) => {
-          setMode("ask");
           setQuestion(q);
-          smoothScrollTo(document.querySelector(".hero-console"), "center");
+          smoothScrollTo(document.querySelector(".atlas-ask"), "center");
           setTimeout(() => document.getElementById("home-question")?.focus({ preventScroll: true }), 350);
         }}
       />
